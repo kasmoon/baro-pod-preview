@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>바로출판POD 파일 사전검수 프로토타입 v2.7</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="baro-pod-build" content="v3.3" />
+  <title>바로출판POD 파일 사전검수 프로토타입 v4.7</title>
   <style>
     :root{
       --bg:#f4f6f8; --panel:#fff; --line:#e5e8eb; --text:#191f28;
@@ -117,13 +121,6 @@
     .status-pill.warn{background:var(--orange-soft);color:#a35c00}
 
     .workspace{padding:18px;display:flex;flex-direction:column;height:100vh;min-width:0}
-    .topbar{
-      background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(25,31,40,.04);
-      padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:15px
-    }
-    .notice{display:flex;gap:9px;align-items:flex-start;color:#315f86;font-size:12px;line-height:1.5}
-    .notice-i{width:21px;height:21px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}
-    .top-actions{display:flex;gap:7px}
     .ghost{height:36px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:0 12px;font-size:12px;font-weight:750;color:#4e5968}
     .mode-tabs{display:flex;gap:7px;margin:14px 0 10px}
     .mode-tabs button{height:38px;padding:0 15px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px;font-weight:800;color:var(--muted)}
@@ -160,8 +157,7 @@
       width:100vw!important;height:100vh!important;padding:18px!important;
       background:var(--bg)!important;display:flex!important;flex-direction:column!important
     }
-    .fullscreen-preview .topbar,
-    .fullscreen-preview .mode-tabs,
+        .fullscreen-preview .mode-tabs,
     .fullscreen-preview .upload-grid,
     .fullscreen-preview .balance-info,
     .fullscreen-preview .inspect-btn{display:none!important}
@@ -405,7 +401,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>바로출판POD 파일 사전검수 프로토타입 v2.7</title>
+  <title>바로출판POD 파일 사전검수 프로토타입 v4.7</title>
   <style>
     :root{
       --bg:#f4f6f8; --panel:#fff; --line:#e5e8eb; --text:#191f28;
@@ -519,13 +515,6 @@
     .status-pill.warn{background:var(--orange-soft);color:#a35c00}
 
     .workspace{padding:18px;display:flex;flex-direction:column;height:100vh;min-width:0}
-    .topbar{
-      background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(25,31,40,.04);
-      padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:15px
-    }
-    .notice{display:flex;gap:9px;align-items:flex-start;color:#315f86;font-size:12px;line-height:1.5}
-    .notice-i{width:21px;height:21px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}
-    .top-actions{display:flex;gap:7px}
     .ghost{height:36px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:0 12px;font-size:12px;font-weight:750;color:#4e5968}
     .mode-tabs{display:flex;gap:7px;margin:14px 0 10px}
     .mode-tabs button{height:38px;padding:0 15px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px;font-weight:800;color:var(--muted)}
@@ -562,8 +551,7 @@
       width:100vw!important;height:100vh!important;padding:18px!important;
       background:var(--bg)!important;display:flex!important;flex-direction:column!important
     }
-    .fullscreen-preview .topbar,
-    .fullscreen-preview .mode-tabs,
+        .fullscreen-preview .mode-tabs,
     .fullscreen-preview .upload-grid,
     .fullscreen-preview .balance-info,
     .fullscreen-preview .inspect-btn{display:none!important}
@@ -1008,13 +996,2297 @@
       padding-top:18px!important;
     }
 
+
+    /* v2.8 내지 미리보기 구조 안정화 */
+    .canvas-area.book-mode{
+      display:block!important;
+      overflow:auto!important;
+      padding:18px 20px 16px!important;
+      box-sizing:border-box!important;
+    }
+    .file-preview.book-preview{
+      display:block!important;
+      width:100%!important;
+      min-width:0!important;
+      height:auto!important;
+      transform:none!important;
+      margin:0!important;
+    }
+    .inner-spread-preview.show{
+      display:block!important;
+      width:100%!important;
+      min-width:0!important;
+    }
+    .book-shell{
+      width:100%!important;
+      min-width:0!important;
+      padding:0!important;
+      margin:0!important;
+      display:grid!important;
+      grid-template-columns:minmax(0,1fr) 210px!important;
+      column-gap:18px!important;
+      align-items:center!important;
+      box-sizing:border-box!important;
+    }
+    .spread-viewer{
+      grid-column:1!important;
+      width:100%!important;
+      min-width:0!important;
+      gap:10px!important;
+      justify-content:center!important;
+      box-sizing:border-box!important;
+    }
+    .spread-stage{
+      min-width:0!important;
+      flex:0 1 auto!important;
+      padding-top:28px!important;
+      overflow:visible!important;
+      contain:none!important;
+    }
+    .spread-book,
+    .book-spread,
+    .book-spread.current{
+      min-width:0!important;
+      overflow:visible!important;
+      contain:none!important;
+    }
+    .book-page-shell{
+      box-sizing:border-box!important;
+    }
+    .book-page-shell canvas{
+      display:block!important;
+      max-width:none!important;
+    }
+    .spread-chip{
+      top:2px!important;
+      transform:translate(-50%,-50%)!important;
+      white-space:nowrap!important;
+    }
+    .page-jump-bar{
+      position:static!important;
+      grid-column:2!important;
+      transform:none!important;
+      width:100%!important;
+      max-width:210px!important;
+      box-sizing:border-box!important;
+      align-self:center!important;
+      margin:0!important;
+    }
+    .spread-nav-btn{
+      flex:0 0 42px!important;
+      position:relative!important;
+      z-index:12!important;
+    }
+    .legend{
+      position:sticky!important;
+      left:8px!important;
+      bottom:8px!important;
+      width:max-content!important;
+      z-index:15!important;
+    }
+
+    @media(max-width:1150px){
+      .book-shell{
+        grid-template-columns:minmax(0,1fr) 188px!important;
+        column-gap:12px!important;
+      }
+      .page-jump-bar{
+        max-width:188px!important;
+        padding:12px!important;
+      }
+      .page-jump-input{
+        width:58px!important;
+        min-width:58px!important;
+        flex-basis:58px!important;
+      }
+    }
+
+
+    /* v2.9 남은 겹침 및 잘림 보정 */
+
+    /* 범례를 하단 정보 바에 고정 */
+    .canvas-footer{
+      min-height:52px!important;
+      height:auto!important;
+      padding:8px 14px!important;
+      gap:14px!important;
+      flex-wrap:wrap!important;
+      box-sizing:border-box!important;
+    }
+    .canvas-footer .footer-left{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+      flex-wrap:wrap;
+    }
+    .canvas-footer .legend{
+      position:static!important;
+      display:flex!important;
+      align-items:center!important;
+      width:auto!important;
+      margin:0!important;
+      padding:6px 9px!important;
+      gap:10px!important;
+      flex:0 0 auto;
+      z-index:auto!important;
+      background:#fff!important;
+      backdrop-filter:none!important;
+    }
+    .canvas-footer .privacy-note{
+      margin-left:auto;
+      white-space:nowrap;
+    }
+
+    /* 펼침 배지를 책 안쪽으로 넣어 상단 잘림 방지 */
+    .spread-stage{
+      padding-top:8px!important;
+    }
+    .spread-chip{
+      top:10px!important;
+      transform:translateX(-50%)!important;
+      box-shadow:0 4px 10px rgba(25,31,40,.18)!important;
+    }
+
+    /* 페이지 이동 카드: 숫자 입력과 전체 페이지 수를 세로로 분리 */
+    .page-jump-bar{
+      max-width:220px!important;
+      width:220px!important;
+    }
+    .page-jump-group{
+      display:grid!important;
+      grid-template-columns:38px minmax(92px,1fr) 38px!important;
+      gap:10px!important;
+      align-items:center!important;
+    }
+    .page-jump-center{
+      display:flex!important;
+      flex-direction:column!important;
+      align-items:stretch!important;
+      justify-content:center!important;
+      gap:4px!important;
+      min-width:0!important;
+    }
+    .page-jump-input{
+      width:100%!important;
+      min-width:0!important;
+      flex:none!important;
+      height:40px!important;
+      box-sizing:border-box!important;
+    }
+    .page-jump-total{
+      display:block!important;
+      width:100%!important;
+      text-align:center!important;
+      line-height:1.2!important;
+      white-space:nowrap!important;
+      font-size:11px!important;
+    }
+    .page-jump-arrow{
+      width:38px!important;
+      height:38px!important;
+    }
+
+    @media(max-width:1150px){
+      .book-shell{
+        grid-template-columns:minmax(0,1fr) 196px!important;
+      }
+      .page-jump-bar{
+        width:196px!important;
+        max-width:196px!important;
+        padding:12px!important;
+      }
+      .page-jump-group{
+        grid-template-columns:34px minmax(78px,1fr) 34px!important;
+        gap:8px!important;
+      }
+      .page-jump-arrow{
+        width:34px!important;
+        height:34px!important;
+      }
+      .canvas-footer .privacy-note{
+        width:100%;
+        margin-left:0;
+      }
+    }
+
+
+    /* v3.0 파일 업로드·검수 영역 복원 */
+    .upload-action-bar{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 210px;
+      gap:10px;
+      align-items:stretch;
+      margin-bottom:10px;
+    }
+    .upload-action-bar .upload-grid{
+      display:block!important;
+      margin:0!important;
+      min-width:0;
+    }
+    .upload-action-bar .upload-panel.active{
+      display:block!important;
+      height:100%;
+    }
+    .upload-action-bar .upload{
+      min-height:58px!important;
+      height:100%!important;
+      padding:10px 16px!important;
+      display:grid!important;
+      grid-template-columns:28px minmax(0,1fr) auto!important;
+      grid-template-rows:auto auto!important;
+      column-gap:10px!important;
+      align-items:center!important;
+      text-align:left!important;
+      box-sizing:border-box!important;
+    }
+    .upload-action-bar .upload .uicon{
+      grid-row:1 / span 2!important;
+      margin:0!important;
+      font-size:20px!important;
+    }
+    .upload-action-bar .upload strong{
+      grid-column:2!important;
+      margin:0!important;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .upload-action-bar .upload p{
+      grid-column:2!important;
+      margin:2px 0 0!important;
+    }
+    .upload-action-bar .upload .fname{
+      grid-column:3!important;
+      grid-row:1 / span 2!important;
+      max-width:210px;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      margin:0!important;
+    }
+    .upload-action-bar .inspect-btn{
+      display:block!important;
+      width:100%!important;
+      height:auto!important;
+      min-height:58px!important;
+      margin:0!important;
+    }
+    .upload-action-bar .balance-info{
+      margin-top:8px!important;
+    }
+
+    /* 확장 보기에서도 파일 교체·재검수 가능 */
+    .workspace.preview-expanded .upload-action-bar,
+    .workspace.preview-expanded .upload-grid,
+    .workspace.preview-expanded .inspect-btn{
+      display:grid!important;
+    }
+    .workspace.preview-expanded .upload-action-bar .inspect-btn{
+      display:block!important;
+    }
+
+    @media(max-width:1050px){
+      .upload-action-bar{
+        grid-template-columns:1fr;
+      }
+      .upload-action-bar .inspect-btn{
+        min-height:48px!important;
+      }
+    }
+
+
+    /* =========================================================
+       v3.1 전환 안정화 및 텍스트 잘림·겹침 최종 보정
+       ========================================================= */
+
+    html,body{
+      min-width:320px;
+    }
+
+    .app,
+    .workspace,
+    .canvas-card,
+    .canvas-area,
+    .file-preview,
+    .inner-spread-preview,
+    .book-shell,
+    .spread-viewer,
+    .spread-stage{
+      min-width:0!important;
+    }
+
+    /* 일반 텍스트는 한글 글자 단위 세로 줄바꿈 방지 */
+    button,
+    .view-label,
+    .canvas-title,
+    .canvas-title strong,
+    .canvas-title span,
+    .page-jump-total,
+    .page-number-chip,
+    .spread-chip,
+    .count span,
+    .right-actions button{
+      word-break:keep-all;
+      overflow-wrap:normal;
+    }
+
+    button{
+      white-space:nowrap;
+    }
+
+    /* 상단 모드 탭 */
+    .mode-tabs{
+      flex:0 0 auto;
+      min-height:42px;
+      align-items:center;
+      flex-wrap:wrap;
+      row-gap:6px;
+    }
+
+    /* 업로드·검수 바 */
+    .upload-action-bar{
+      flex:0 0 auto;
+      grid-template-columns:minmax(280px,1fr) minmax(168px,210px)!important;
+      min-width:0;
+    }
+    .upload-action-bar .upload{
+      overflow:hidden;
+    }
+    .upload-action-bar .upload strong,
+    .upload-action-bar .upload p,
+    .upload-action-bar .upload .fname{
+      min-width:0;
+    }
+    .upload-action-bar .inspect-btn{
+      padding:0 14px!important;
+      line-height:1.35;
+    }
+
+    /* 미리보기 카드 */
+    .canvas-card{
+      min-height:0!important;
+      height:auto;
+      flex:1 1 auto;
+    }
+
+    /* 툴바는 화면 폭이 줄면 자연스럽게 2줄 허용 */
+    .canvas-toolbar{
+      height:auto!important;
+      min-height:58px!important;
+      padding:9px 12px!important;
+      display:grid!important;
+      grid-template-columns:minmax(150px,1fr) auto!important;
+      column-gap:12px;
+      row-gap:8px;
+      align-items:center!important;
+      overflow:visible!important;
+    }
+    .canvas-title{
+      min-width:0;
+      overflow:hidden;
+    }
+    .canvas-title strong,
+    .canvas-title span{
+      max-width:100%;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .zoom{
+      min-width:0!important;
+      max-width:100%;
+      display:flex!important;
+      align-items:center!important;
+      justify-content:flex-end!important;
+      flex-wrap:wrap!important;
+      gap:6px!important;
+      overflow:visible!important;
+    }
+    .preview-view-btn,
+    .reinspect-btn{
+      min-width:max-content!important;
+      width:auto!important;
+      max-width:132px;
+    }
+
+    /* 책 미리보기와 페이지 이동 카드 */
+    .canvas-area.book-mode{
+      overflow:auto!important;
+      padding:18px 18px 14px!important;
+      scrollbar-gutter:stable both-edges;
+    }
+    .file-preview.book-preview{
+      width:100%!important;
+      transform:none!important;
+    }
+    .book-shell{
+      width:100%!important;
+      display:grid!important;
+      grid-template-columns:minmax(420px,1fr) minmax(174px,214px)!important;
+      gap:16px!important;
+      align-items:center!important;
+    }
+    .spread-viewer{
+      width:100%!important;
+      min-width:0!important;
+      display:grid!important;
+      grid-template-columns:44px minmax(0,1fr) 44px!important;
+      gap:8px!important;
+      align-items:center!important;
+    }
+    .spread-stage{
+      width:100%!important;
+      display:flex!important;
+      align-items:center!important;
+      justify-content:center!important;
+      padding:18px 4px 4px!important;
+      overflow:visible!important;
+      contain:none!important;
+    }
+    .spread-book,
+    .book-spread,
+    .book-spread.current{
+      max-width:100%;
+      overflow:visible!important;
+      contain:none!important;
+    }
+    .spread-chip{
+      top:4px!important;
+      transform:translate(-50%,0)!important;
+      max-width:calc(100% - 24px);
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .spread-nav-btn{
+      width:42px!important;
+      min-width:42px!important;
+      height:42px!important;
+      position:relative!important;
+      z-index:15!important;
+    }
+
+    .page-jump-bar{
+      position:static!important;
+      transform:none!important;
+      width:100%!important;
+      max-width:214px!important;
+      min-width:174px!important;
+      box-sizing:border-box!important;
+      align-self:center!important;
+      overflow:visible!important;
+    }
+    .page-jump-group{
+      width:100%;
+      grid-template-columns:36px minmax(72px,1fr) 36px!important;
+      gap:8px!important;
+    }
+    .page-jump-center{
+      min-width:0!important;
+    }
+    .page-jump-input{
+      width:100%!important;
+      min-width:0!important;
+      box-sizing:border-box!important;
+    }
+    .page-jump-total{
+      width:100%;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      text-align:center;
+    }
+
+    /* 하단 정보 바 */
+    .canvas-footer{
+      min-height:48px!important;
+      height:auto!important;
+      padding:7px 12px!important;
+      display:flex!important;
+      align-items:center!important;
+      justify-content:space-between!important;
+      flex-wrap:wrap!important;
+      gap:8px 14px!important;
+    }
+    .footer-left{
+      min-width:0;
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px 12px;
+    }
+    .canvas-footer .legend{
+      min-width:0;
+      flex-wrap:wrap;
+    }
+    .canvas-footer .privacy-note{
+      min-width:0;
+      max-width:100%;
+      white-space:normal!important;
+      text-align:right;
+      margin-left:auto;
+    }
+
+    /* 우측 결과 패널 */
+    .right-head{
+      padding-right:72px!important;
+    }
+    .right-head h2,
+    .right-head p,
+    .result-item strong,
+    .result-item p,
+    .result-item .detail{
+      overflow-wrap:anywhere;
+      word-break:keep-all;
+    }
+    .counts{
+      grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    }
+    .count{
+      min-width:0;
+    }
+
+    /* 전체화면 */
+    .fullscreen-preview{
+      padding:10px!important;
+    }
+    .fullscreen-preview .canvas-card{
+      height:calc(100vh - 20px)!important;
+    }
+    .fullscreen-preview .canvas-toolbar{
+      padding-right:150px!important;
+      grid-template-columns:minmax(120px,1fr) auto!important;
+    }
+    .fullscreen-preview .canvas-area.book-mode{
+      padding-top:16px!important;
+    }
+    .fullscreen-preview .book-shell{
+      grid-template-columns:minmax(480px,1fr) minmax(180px,220px)!important;
+    }
+    .fullscreen-exit{
+      right:18px!important;
+      top:18px!important;
+    }
+
+    /* 검수 결과 패널 닫힘 */
+    .app.results-collapsed .workspace{
+      min-width:0;
+    }
+    .app.results-collapsed .book-shell{
+      grid-template-columns:minmax(520px,1fr) minmax(180px,220px)!important;
+    }
+
+    /* 중간 폭 */
+    @media(max-width:1320px){
+      .canvas-toolbar{
+        grid-template-columns:1fr!important;
+      }
+      .zoom{
+        justify-content:flex-start!important;
+      }
+      .book-shell{
+        grid-template-columns:minmax(380px,1fr) minmax(168px,196px)!important;
+        gap:12px!important;
+      }
+      .page-jump-bar{
+        min-width:168px!important;
+        max-width:196px!important;
+        padding:11px!important;
+      }
+      .upload-action-bar{
+        grid-template-columns:1fr!important;
+      }
+      .upload-action-bar .inspect-btn{
+        min-height:48px!important;
+      }
+    }
+
+    /* 태블릿·좁은 화면 */
+    @media(max-width:980px){
+      body{
+        overflow:auto!important;
+      }
+      .workspace{
+        height:auto!important;
+        min-height:900px;
+      }
+      .book-shell{
+        grid-template-columns:1fr!important;
+        grid-template-rows:auto auto;
+      }
+      .page-jump-bar{
+        grid-column:1!important;
+        width:min(100%,360px)!important;
+        min-width:0!important;
+        max-width:360px!important;
+        justify-self:center;
+      }
+      .spread-viewer{
+        grid-template-columns:38px minmax(0,1fr) 38px!important;
+      }
+      .spread-nav-btn{
+        width:38px!important;
+        min-width:38px!important;
+        height:38px!important;
+      }
+      .canvas-footer .privacy-note{
+        width:100%;
+        margin-left:0;
+        text-align:left;
+      }
+    }
+
+    /* 아주 좁은 화면에서는 툴바 라벨 축약 */
+    @media(max-width:720px){
+      .canvas-toolbar{
+        padding:8px!important;
+      }
+      .preview-view-btn,
+      .reinspect-btn{
+        width:38px!important;
+        min-width:38px!important;
+        padding:0!important;
+      }
+      .preview-view-btn .view-label,
+      .reinspect-btn .view-label{
+        display:none!important;
+      }
+      .book-shell{
+        min-width:620px!important;
+      }
+      .canvas-area.book-mode{
+        overflow:auto!important;
+      }
+    }
+
+
+    /* =========================================================
+       v3.2 표지 전개도 가이드 및 업로드 영역 컴팩트화
+       ========================================================= */
+
+    .canvas-title{
+      display:flex!important;
+      flex-direction:column;
+      align-items:flex-start!important;
+      gap:4px;
+      min-width:0;
+    }
+    .canvas-title-main{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      min-width:0;
+      max-width:100%;
+    }
+    .canvas-title-main strong,
+    .canvas-title-main span{
+      min-width:0;
+    }
+    .spread-spec-summary{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      max-width:100%;
+      color:#6b7684;
+      font-size:10px;
+      line-height:1.3;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .spread-spec-summary span{
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .spread-spec-summary b{
+      color:#27364b;
+      font-weight:850;
+    }
+    .spread-spec-summary i{
+      width:3px;
+      height:3px;
+      flex:0 0 3px;
+      border-radius:50%;
+      background:#aeb7c2;
+    }
+
+    /* 파일 선택 후 업로드 바를 한 줄 상태 바로 축소 */
+    .upload-action-bar.has-file{
+      grid-template-columns:minmax(0,1fr) minmax(150px,184px)!important;
+      gap:8px!important;
+      margin-bottom:8px!important;
+      align-items:center!important;
+    }
+    .upload-action-bar.has-file .upload-grid,
+    .upload-action-bar.has-file .upload-panel.active{
+      height:48px!important;
+      min-height:48px!important;
+    }
+    .upload-action-bar.has-file .upload{
+      min-height:48px!important;
+      height:48px!important;
+      padding:7px 12px!important;
+      grid-template-columns:22px minmax(0,1fr) auto!important;
+      grid-template-rows:1fr!important;
+      border-style:solid!important;
+      border-color:#d8dee7!important;
+      border-radius:11px!important;
+    }
+    .upload-action-bar.has-file .upload .uicon{
+      grid-column:1!important;
+      grid-row:1!important;
+      font-size:16px!important;
+    }
+    .upload-action-bar.has-file .upload strong{
+      grid-column:2!important;
+      grid-row:1!important;
+      font-size:11px!important;
+      margin:0!important;
+    }
+    .upload-action-bar.has-file .upload p{
+      display:none!important;
+    }
+    .upload-action-bar.has-file .upload .fname{
+      grid-column:3!important;
+      grid-row:1!important;
+      max-width:180px!important;
+      padding:4px 7px;
+      border-radius:7px;
+      background:#f2f0ff;
+      font-size:10px!important;
+    }
+    .upload-action-bar.has-file .inspect-btn{
+      min-height:48px!important;
+      height:48px!important;
+      border-radius:11px!important;
+      font-size:12px!important;
+      box-shadow:0 5px 12px rgba(78,67,245,.16)!important;
+    }
+    .balance-info.below-preview{
+      flex:0 0 auto;
+      margin:8px 0 0!important;
+    }
+
+    /* 파일 외곽, 실제 재단선 및 도련 치수 */
+    .cover-file-outline{
+      position:absolute;
+      box-sizing:border-box;
+      border:1.5px solid rgba(25,31,40,.72);
+      z-index:4;
+      pointer-events:none;
+    }
+    .cover-trim-box{
+      position:absolute;
+      box-sizing:border-box;
+      border:2px dashed #f04452;
+      z-index:5;
+      pointer-events:none;
+    }
+    .hard-cover-safe-box{
+      position:absolute;
+      box-sizing:border-box;
+      border:2px dashed #3182f6;
+      z-index:5;
+      pointer-events:none;
+    }
+    .cover-guide-caption{
+      position:absolute;
+      z-index:10;
+      max-width:230px;
+      padding:5px 8px;
+      border-radius:7px;
+      background:rgba(255,255,255,.94);
+      border:1px solid #dce2e9;
+      color:#536174;
+      font-size:9px;
+      font-weight:800;
+      white-space:nowrap;
+      box-shadow:0 3px 10px rgba(25,31,40,.08);
+    }
+    .bleed-measure{
+      position:absolute;
+      z-index:11;
+      color:#f04452;
+      pointer-events:none;
+    }
+    .bleed-measure.horizontal{
+      border-top:1.5px solid #f04452;
+    }
+    .bleed-measure.horizontal:before,
+    .bleed-measure.horizontal:after{
+      content:"";
+      position:absolute;
+      top:-4px;
+      width:0;
+      height:0;
+      border-top:4px solid transparent;
+      border-bottom:4px solid transparent;
+    }
+    .bleed-measure.horizontal:before{
+      left:0;
+      border-right:5px solid #f04452;
+    }
+    .bleed-measure.horizontal:after{
+      right:0;
+      border-left:5px solid #f04452;
+    }
+    .bleed-measure.horizontal span{
+      position:absolute;
+      left:50%;
+      top:-18px;
+      transform:translateX(-50%);
+      padding:1px 4px;
+      border-radius:4px;
+      background:#fff;
+      font-size:8px;
+      font-weight:850;
+      white-space:nowrap;
+    }
+    .bleed-measure.vertical{
+      border-left:1.5px solid #f04452;
+    }
+    .cover-section-label{
+      position:absolute;
+      bottom:9px;
+      z-index:9;
+      transform:translateX(-50%);
+      padding:4px 7px;
+      border-radius:7px;
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(216,222,231,.92);
+      color:#34435a;
+      font-size:9px;
+      font-weight:800;
+      white-space:nowrap;
+      box-shadow:0 2px 8px rgba(25,31,40,.06);
+      pointer-events:none;
+    }
+    .cover-section-label.spine{
+      bottom:50%;
+      padding:4px 6px;
+      transform:translate(-50%,50%) rotate(-90deg);
+      transform-origin:center;
+      color:#4e43f5;
+    }
+    .cover-section-label.flap,
+    .cover-section-label.hinge{
+      color:#3182f6;
+      font-size:8px;
+    }
+    .vline.spine{
+      border-left-color:#4e43f5!important;
+    }
+    .vline.fold{
+      border-left-color:#3182f6!important;
+    }
+    .legend .outer-i{
+      border-top-style:solid!important;
+      border-color:#4e5968!important;
+    }
+
+    @media(max-width:1050px){
+      .upload-action-bar.has-file{
+        grid-template-columns:1fr!important;
+      }
+      .upload-action-bar.has-file .inspect-btn{
+        height:44px!important;
+        min-height:44px!important;
+      }
+      .spread-spec-summary{
+        flex-wrap:wrap;
+        white-space:normal;
+      }
+    }
+
+
+    /* v3.3 파일 선택 후 업로드 영역 축소 강제 적용 */
+    .upload-action-bar.has-file,
+    .upload-action-bar[data-file-ready="true"],
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)){
+      grid-template-columns:minmax(0,1fr) minmax(150px,184px)!important;
+      gap:8px!important;
+      margin-bottom:8px!important;
+      align-items:center!important;
+      height:48px!important;
+      min-height:48px!important;
+      max-height:48px!important;
+      overflow:visible!important;
+    }
+
+    .upload-action-bar.has-file .upload-grid,
+    .upload-action-bar[data-file-ready="true"] .upload-grid,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload-grid,
+    .upload-action-bar.has-file .upload-panel.active,
+    .upload-action-bar[data-file-ready="true"] .upload-panel.active,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload-panel.active{
+      height:48px!important;
+      min-height:48px!important;
+      max-height:48px!important;
+      margin:0!important;
+      overflow:visible!important;
+    }
+
+    .upload-action-bar.has-file .upload,
+    .upload-action-bar[data-file-ready="true"] .upload,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload{
+      height:48px!important;
+      min-height:48px!important;
+      max-height:48px!important;
+      padding:7px 12px!important;
+      grid-template-columns:22px minmax(0,1fr) auto!important;
+      grid-template-rows:48px!important;
+      align-items:center!important;
+      overflow:hidden!important;
+      box-sizing:border-box!important;
+    }
+
+    .upload-action-bar.has-file .upload .uicon,
+    .upload-action-bar[data-file-ready="true"] .upload .uicon,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload .uicon{
+      grid-column:1!important;
+      grid-row:1!important;
+      margin:0!important;
+      font-size:16px!important;
+    }
+
+    .upload-action-bar.has-file .upload strong,
+    .upload-action-bar[data-file-ready="true"] .upload strong,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload strong{
+      grid-column:2!important;
+      grid-row:1!important;
+      margin:0!important;
+      font-size:11px!important;
+      line-height:1.2!important;
+      white-space:nowrap!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+    }
+
+    .upload-action-bar.has-file .upload p,
+    .upload-action-bar[data-file-ready="true"] .upload p,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload p{
+      display:none!important;
+    }
+
+    .upload-action-bar.has-file .upload .fname,
+    .upload-action-bar[data-file-ready="true"] .upload .fname,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload .fname{
+      display:block!important;
+      grid-column:3!important;
+      grid-row:1!important;
+      max-width:180px!important;
+      margin:0!important;
+      padding:4px 7px!important;
+      border-radius:7px!important;
+      background:#f2f0ff!important;
+      font-size:10px!important;
+      line-height:1.2!important;
+      white-space:nowrap!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+    }
+
+    .upload-action-bar.has-file .inspect-btn,
+    .upload-action-bar[data-file-ready="true"] .inspect-btn,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .inspect-btn{
+      height:48px!important;
+      min-height:48px!important;
+      max-height:48px!important;
+      margin:0!important;
+      border-radius:11px!important;
+      font-size:12px!important;
+      line-height:1.2!important;
+    }
+
+    @media(max-width:1050px){
+      .upload-action-bar.has-file,
+      .upload-action-bar[data-file-ready="true"],
+      .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)){
+        grid-template-columns:minmax(0,1fr) 150px!important;
+      }
+    }
+
+
+    /* =========================================================
+       v3.4 참고 이미지 기반 내지 미리보기
+       ========================================================= */
+    .canvas-area.book-mode{
+      padding:12px 18px 10px!important;
+      overflow:auto!important;
+      background:#f4f5f7!important;
+    }
+    .file-preview.book-preview,
+    .inner-spread-preview.show{
+      width:100%!important;
+      min-width:0!important;
+      height:auto!important;
+      transform:none!important;
+    }
+    .inner-book-workbench{
+      width:100%;
+      min-width:760px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+
+    .inner-view-toolbar{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:14px;
+      padding:9px 12px;
+      border-radius:10px;
+      background:#fff;
+      box-shadow:0 3px 12px rgba(25,31,40,.12);
+      position:sticky;
+      top:0;
+      z-index:40;
+    }
+    .inner-view-toggle{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      color:#4e5968;
+      font-size:12px;
+      font-weight:700;
+      cursor:pointer;
+      user-select:none;
+    }
+    .inner-view-toggle input{
+      position:absolute;
+      opacity:0;
+      pointer-events:none;
+    }
+    .inner-view-toggle i{
+      position:relative;
+      width:42px;
+      height:24px;
+      border-radius:999px;
+      background:#c9d0d9;
+      transition:.18s ease;
+    }
+    .inner-view-toggle i:after{
+      content:"";
+      position:absolute;
+      width:20px;
+      height:20px;
+      left:2px;
+      top:2px;
+      border-radius:50%;
+      background:#fff;
+      box-shadow:0 1px 4px rgba(25,31,40,.22);
+      transition:.18s ease;
+    }
+    .inner-view-toggle input:checked+i{
+      background:#5145f5;
+    }
+    .inner-view-toggle input:checked+i:after{
+      transform:translateX(18px);
+    }
+
+    .book-shell.reference-layout{
+      position:relative!important;
+      display:flex!important;
+      align-items:center!important;
+      justify-content:center!important;
+      width:auto!important;
+      min-width:0!important;
+      padding:28px 18px 8px 42px!important;
+      margin:0 auto!important;
+      background:transparent!important;
+      border:none!important;
+      box-shadow:none!important;
+      overflow:visible!important;
+    }
+    .book-shell.reference-layout .spread-stage{
+      position:relative!important;
+      display:flex!important;
+      align-items:center!important;
+      justify-content:center!important;
+      padding:0!important;
+      overflow:visible!important;
+      contain:none!important;
+    }
+    .book-shell.reference-layout .spread-book{
+      padding:0!important;
+      background:transparent!important;
+      box-shadow:0 4px 12px rgba(25,31,40,.08)!important;
+      overflow:visible!important;
+    }
+    .book-shell.reference-layout .book-spread{
+      gap:8px!important;
+      background:transparent!important;
+    }
+    .book-shell.reference-layout .book-spread:before{
+      width:8px!important;
+      top:0!important;
+      bottom:0!important;
+      background:linear-gradient(90deg,rgba(25,31,40,.16),rgba(255,255,255,.75),rgba(25,31,40,.12))!important;
+      z-index:12!important;
+    }
+    .book-shell.reference-layout .book-page-shell{
+      border:1px solid #111!important;
+      border-radius:0!important;
+      box-shadow:none!important;
+      background:#fff!important;
+    }
+    .book-shell.reference-layout .book-page-shell.show-paper{
+      outline:8px solid #e8f1fb;
+      outline-offset:-9px;
+    }
+    .book-shell.reference-layout .book-page-shell canvas{
+      width:100%!important;
+      height:100%!important;
+      object-fit:contain!important;
+    }
+    .book-shell.reference-layout .book-page-shell.left:after,
+    .book-shell.reference-layout .book-page-shell.right:after{
+      display:none!important;
+    }
+    .book-shell.reference-layout .page-cut-box{
+      border:1.5px solid #00a6d6!important;
+    }
+    .book-shell.reference-layout .page-margin-box{
+      position:absolute;
+      border:1.5px solid rgba(49,130,246,.7);
+      box-sizing:border-box;
+    }
+    .book-shell.reference-layout .page-center-gutter{
+      border-left:1px solid #111!important;
+      z-index:11;
+    }
+    .book-shell.reference-layout .page-number-chip,
+    .book-shell.reference-layout .spread-chip{
+      display:none!important;
+    }
+    .book-shell.reference-layout.hide-margin .page-margin-box,
+    .book-shell.reference-layout.hide-cut .page-cut-box{
+      display:none!important;
+    }
+    .book-shell.reference-layout.hide-paper .book-page-shell{
+      outline:none!important;
+    }
+    .book-shell.reference-layout .single-page-mode .book-page-shell.left,
+    .book-shell.reference-layout .single-page-mode .book-page-shell.blank.left{
+      display:none!important;
+    }
+    .book-shell.reference-layout .single-page-mode{
+      grid-template-columns:1fr!important;
+    }
+
+    .inner-ruler{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:30;
+    }
+    .inner-ruler-top{
+      position:absolute;
+      left:42px;
+      right:18px;
+      top:0;
+      height:24px;
+      border-bottom:1px solid #8592a3;
+    }
+    .inner-ruler-side{
+      position:absolute;
+      left:0;
+      top:28px;
+      bottom:8px;
+      width:34px;
+      border-right:1px solid #8592a3;
+    }
+    .inner-ruler .ruler-tick{
+      position:absolute;
+      color:#536174;
+      font-size:8px;
+      line-height:1;
+      white-space:nowrap;
+    }
+    .inner-ruler-top .ruler-tick{
+      transform:translateX(-50%);
+      bottom:3px;
+    }
+    .inner-ruler-top .ruler-tick:after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:10px;
+      height:5px;
+      border-left:1px solid #8592a3;
+    }
+    .inner-ruler-side .ruler-tick{
+      right:5px;
+      transform:translateY(-50%);
+    }
+    .inner-ruler-side .ruler-tick:after{
+      content:"";
+      position:absolute;
+      left:22px;
+      top:50%;
+      width:5px;
+      border-top:1px solid #8592a3;
+    }
+    .book-shell.reference-layout.hide-ruler .inner-ruler{
+      display:none!important;
+    }
+
+    .page-jump-bar.bottom-center{
+      position:static!important;
+      transform:none!important;
+      width:auto!important;
+      max-width:none!important;
+      min-width:0!important;
+      display:flex!important;
+      flex-direction:row!important;
+      align-items:center!important;
+      justify-content:center!important;
+      gap:10px!important;
+      padding:2px 0 0!important;
+      margin:0!important;
+      background:transparent!important;
+      border:none!important;
+      box-shadow:none!important;
+      backdrop-filter:none!important;
+    }
+    .page-jump-bar.bottom-center .page-jump-arrow{
+      width:30px!important;
+      height:30px!important;
+      border:none!important;
+      background:transparent!important;
+      font-size:22px!important;
+      color:#191f28!important;
+      box-shadow:none!important;
+    }
+    .page-jump-bar.bottom-center .page-jump-input{
+      width:62px!important;
+      min-width:62px!important;
+      height:32px!important;
+      border:1px solid #d7dce3!important;
+      border-radius:7px!important;
+      background:#fff!important;
+      font-size:14px!important;
+      text-align:center!important;
+      font-weight:800!important;
+    }
+    .page-jump-bar.bottom-center .page-jump-total{
+      width:auto!important;
+      color:#27364b!important;
+      font-size:13px!important;
+      font-weight:800!important;
+      white-space:nowrap!important;
+    }
+
+    @media(max-width:980px){
+      .inner-book-workbench{
+        min-width:720px;
+      }
+      .inner-view-toolbar{
+        gap:10px;
+      }
+    }
+
+
+    /* v3.5 표지 가이드 정보가 원고를 가리지 않도록 정리 */
+    .cover-guide-status{
+      flex:0 0 auto;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      padding:8px 12px;
+      background:#fff;
+      border-bottom:1px solid #e7ebf0;
+    }
+    .cover-guide-status.hidden{
+      display:none!important;
+    }
+    .cover-status-message{
+      display:inline-flex;
+      align-items:flex-start;
+      max-width:100%;
+      padding:7px 10px;
+      border-radius:8px;
+      background:#f4f6f8;
+      color:#536174;
+      font-size:10px;
+      line-height:1.45;
+      font-weight:700;
+    }
+    .cover-status-message.bad{
+      background:#fff0f1;
+      color:#d92d3a;
+      border:1px solid #ffd4d8;
+    }
+
+    .cover-section-label{
+      top:8px!important;
+      bottom:auto!important;
+      background:rgba(255,255,255,.94)!important;
+      box-shadow:0 3px 10px rgba(25,31,40,.08)!important;
+    }
+    .cover-section-label.spine{
+      top:8px!important;
+      bottom:auto!important;
+      transform:translateX(-50%)!important;
+      color:#4e43f5!important;
+      white-space:nowrap!important;
+    }
+    .cover-section-label.flap,
+    .cover-section-label.hinge{
+      top:34px!important;
+    }
+
+    .cover-guide-caption{
+      max-width:200px!important;
+      font-size:8px!important;
+      padding:4px 7px!important;
+    }
+
+    .canvas-area:not(.book-mode){
+      padding-top:18px!important;
+    }
+
+
+    /* =========================================================
+       v3.6 첫 펼침 구성 및 중앙 간격 제거
+       ========================================================= */
+
+    /* 좌우 페이지 사이 틈 제거 */
+    .book-shell.reference-layout .book-spread{
+      gap:0!important;
+      column-gap:0!important;
+    }
+
+    /* 기존 책등 그림자와 황토색/종이 느낌 제거 */
+    .book-shell.reference-layout .book-spread:before{
+      display:none!important;
+      content:none!important;
+    }
+    .book-shell.reference-layout .spread-book{
+      background:transparent!important;
+      box-shadow:0 5px 14px rgba(25,31,40,.08)!important;
+    }
+
+    /* 페이지는 중앙선에서 바로 맞닿도록 처리 */
+    .book-shell.reference-layout .book-page-shell.left{
+      border-right:0!important;
+    }
+    .book-shell.reference-layout .book-page-shell.right{
+      border-left:1px solid #111!important;
+    }
+    .book-shell.reference-layout .book-page-shell.left,
+    .book-shell.reference-layout .book-page-shell.right{
+      border-radius:0!important;
+      margin:0!important;
+    }
+
+    /* 안내용 첫 빈 페이지 */
+    .book-shell.reference-layout .book-page-shell.blank.opening-guide{
+      display:flex!important;
+      align-items:center!important;
+      justify-content:center!important;
+      background:#f4f4f4!important;
+      color:#7b8491!important;
+      border:1px solid #111!important;
+      border-right:0!important;
+      box-shadow:none!important;
+      outline:none!important;
+    }
+    .book-shell.reference-layout .book-page-shell.blank.opening-guide .blank-page-message{
+      max-width:230px;
+      padding:0 24px;
+      font-size:13px;
+      line-height:1.65;
+      font-weight:700;
+      text-align:center;
+      word-break:keep-all;
+      color:#7b8491;
+    }
+
+    /* 마지막 빈 면도 흰색으로 통일 */
+    .book-shell.reference-layout .book-page-shell.blank.closing-guide{
+      display:flex!important;
+      align-items:center!important;
+      justify-content:center!important;
+      background:#fff!important;
+      color:#7b8491!important;
+      border:1px solid #111!important;
+      box-shadow:none!important;
+      outline:none!important;
+    }
+    .book-shell.reference-layout .book-page-shell.blank.closing-guide .blank-page-message{
+      font-size:13px;
+      font-weight:700;
+      color:#7b8491;
+    }
+
+    /* 이전 인디고 앞·뒤표지 스타일 무효화 */
+    .book-page-shell.blank.cover-page{
+      background:#fff!important;
+      color:#7b8491!important;
+      border:1px solid #111!important;
+      box-shadow:none!important;
+    }
+
+
+    /* =========================================================
+       v4.0 중복 안내 제거 및 미리보기 확대
+       ========================================================= */
+
+    .guide-banner,
+    .cover-guide-status{
+      display:none!important;
+    }
+
+    .workspace{
+      padding-top:12px!important;
+    }
+
+    .mode-tabs{
+      margin-top:0!important;
+      margin-bottom:8px!important;
+    }
+
+    .upload-action-bar{
+      margin-bottom:8px!important;
+    }
+
+    .canvas-card{
+      flex:1 1 auto!important;
+      min-height:560px!important;
+    }
+
+    .canvas-toolbar{
+      padding:8px 12px!important;
+      min-height:64px!important;
+    }
+
+    .canvas-title{
+      gap:6px!important;
+    }
+
+    .spread-spec-cards{
+      display:flex;
+      align-items:stretch;
+      gap:6px;
+      flex-wrap:wrap;
+      min-width:0;
+      max-width:100%;
+    }
+
+    .spread-spec-cards .spec-card{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      min-width:94px;
+      padding:6px 9px;
+      border:1px solid #e4e8ee;
+      border-radius:9px;
+      background:#f8fafc;
+      box-sizing:border-box;
+    }
+
+    .spread-spec-cards .spec-card small{
+      color:#8b95a1;
+      font-size:9px;
+      line-height:1.2;
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .spread-spec-cards .spec-card b{
+      color:#27364b;
+      font-size:10px;
+      line-height:1.25;
+      font-weight:850;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .canvas-area{
+      min-height:500px!important;
+    }
+
+    .canvas-area:not(.book-mode){
+      padding-top:10px!important;
+    }
+
+    .cover-status-message,
+    .cover-status-message.bad{
+      display:none!important;
+    }
+
+    @media(max-width:1320px){
+      .spread-spec-cards{
+        width:100%;
+      }
+    }
+
+    @media(max-width:760px){
+      .spread-spec-cards .spec-card{
+        min-width:calc(50% - 3px);
+      }
+    }
+
+
+    /* =========================================================
+       v4.1 상단 툴바 균형 조정 및 첫 펼침 '앞표지' 적용
+       ========================================================= */
+
+    .canvas-toolbar{
+      display:grid!important;
+      grid-template-columns:minmax(170px,auto) minmax(360px,1fr) auto!important;
+      align-items:center!important;
+      gap:14px!important;
+      min-height:66px!important;
+      height:auto!important;
+      padding:9px 12px!important;
+      overflow:visible!important;
+    }
+
+    .canvas-title{
+      display:block!important;
+      min-width:0!important;
+    }
+
+    .canvas-title-main{
+      display:flex!important;
+      align-items:center!important;
+      gap:7px!important;
+      min-width:0!important;
+    }
+
+    .canvas-title-main strong{
+      font-size:14px!important;
+      white-space:nowrap!important;
+    }
+
+    .canvas-title-main span{
+      min-width:0!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+      white-space:nowrap!important;
+    }
+
+    .spread-spec-cards{
+      display:grid!important;
+      grid-template-columns:repeat(4,minmax(82px,1fr))!important;
+      gap:6px!important;
+      min-width:0!important;
+      align-items:stretch!important;
+    }
+
+    .spread-spec-cards .spec-card{
+      min-width:0!important;
+      padding:6px 8px!important;
+    }
+
+    .zoom{
+      display:flex!important;
+      align-items:center!important;
+      justify-content:flex-end!important;
+      flex-wrap:nowrap!important;
+      gap:6px!important;
+      min-width:max-content!important;
+      overflow:visible!important;
+    }
+
+    .zoom button{
+      flex:0 0 auto!important;
+    }
+
+    /* 첫 펼침 좌측은 단순한 앞표지 표시 */
+    .book-shell.reference-layout .book-page-shell.blank.opening-guide{
+      background:#f4f4f4!important;
+      color:#7b8491!important;
+    }
+
+    .book-shell.reference-layout .book-page-shell.blank.opening-guide .blank-page-message{
+      max-width:none!important;
+      padding:0!important;
+      font-size:16px!important;
+      line-height:1.4!important;
+      font-weight:800!important;
+      color:#7b8491!important;
+      white-space:nowrap!important;
+    }
+
+    @media(max-width:1450px){
+      .canvas-toolbar{
+        grid-template-columns:minmax(150px,auto) minmax(320px,1fr)!important;
+      }
+      .zoom{
+        grid-column:1 / -1!important;
+        justify-content:flex-end!important;
+      }
+    }
+
+    @media(max-width:980px){
+      .canvas-toolbar{
+        grid-template-columns:1fr!important;
+      }
+      .spread-spec-cards{
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      }
+      .zoom{
+        grid-column:auto!important;
+        justify-content:flex-start!important;
+        flex-wrap:wrap!important;
+        min-width:0!important;
+      }
+    }
+
+
+    /* =========================================================
+       v4.2 최종 UI 정리
+       ========================================================= */
+
+    /* 상단 가이드 완전 제거 */
+    .guide-banner,
+    .cover-guide-status{
+      display:none!important;
+    }
+
+    /* 툴바: 제목 / 메타정보 / 기능 버튼 */
+    .canvas-toolbar{
+      display:grid!important;
+      grid-template-columns:minmax(160px,auto) minmax(350px,1fr) auto!important;
+      align-items:center!important;
+      gap:16px!important;
+      min-height:54px!important;
+      height:auto!important;
+      padding:7px 12px!important;
+      overflow:visible!important;
+    }
+
+    .canvas-title{
+      display:block!important;
+      min-width:0!important;
+    }
+
+    .canvas-title-main{
+      display:flex!important;
+      align-items:center!important;
+      gap:7px!important;
+      min-width:0!important;
+    }
+
+    .canvas-title-main strong{
+      font-size:13px!important;
+      white-space:nowrap!important;
+    }
+
+    .canvas-title-main span{
+      min-width:0!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+      white-space:nowrap!important;
+      color:#8b95a1!important;
+      font-size:10px!important;
+    }
+
+    /* 카드 제거, 한 줄 메타 정보 */
+    .spread-spec-line{
+      display:flex!important;
+      align-items:center!important;
+      min-width:0!important;
+      gap:9px!important;
+      color:#6b7684!important;
+      font-size:10px!important;
+      white-space:nowrap!important;
+      overflow:hidden!important;
+    }
+
+    .spread-spec-line span{
+      display:inline-flex!important;
+      align-items:center!important;
+      gap:5px!important;
+      min-width:0!important;
+    }
+
+    .spread-spec-line em{
+      color:#8b95a1!important;
+      font-style:normal!important;
+      font-weight:650!important;
+    }
+
+    .spread-spec-line b{
+      color:#27364b!important;
+      font-weight:850!important;
+    }
+
+    .spread-spec-line i{
+      width:1px!important;
+      height:13px!important;
+      flex:0 0 1px!important;
+      background:#d8dee7!important;
+    }
+
+    /* 기능 버튼 정렬 */
+    .zoom{
+      display:flex!important;
+      align-items:center!important;
+      justify-content:flex-end!important;
+      flex-wrap:nowrap!important;
+      gap:6px!important;
+      min-width:max-content!important;
+      overflow:visible!important;
+    }
+
+    .zoom button{
+      flex:0 0 auto!important;
+      height:36px!important;
+      min-height:36px!important;
+      box-sizing:border-box!important;
+    }
+
+    .preview-view-btn,
+    .reinspect-btn{
+      padding:0 13px!important;
+    }
+
+    #zoomLabel{
+      min-width:38px!important;
+      text-align:center!important;
+    }
+
+    /* 본문 배치 균형 검사 영역 제거 */
+    .balance-info,
+    .balance-info.below-preview,
+    .balance-mini{
+      display:none!important;
+    }
+
+    /* 앞표지와 뒤표지 완전 동일 */
+    .book-shell.reference-layout .book-page-shell.blank.opening-guide,
+    .book-shell.reference-layout .book-page-shell.blank.closing-guide{
+      display:flex!important;
+      align-items:center!important;
+      justify-content:center!important;
+      background:#f4f4f4!important;
+      color:#7b8491!important;
+      border:1px solid #111!important;
+      box-shadow:none!important;
+      outline:none!important;
+    }
+
+    .book-shell.reference-layout .book-page-shell.blank.opening-guide{
+      border-right:0!important;
+    }
+
+    .book-shell.reference-layout .book-page-shell.blank.closing-guide{
+      border-left:1px solid #111!important;
+    }
+
+    .book-shell.reference-layout .book-page-shell.blank.opening-guide .blank-page-message,
+    .book-shell.reference-layout .book-page-shell.blank.closing-guide .blank-page-message{
+      max-width:none!important;
+      padding:0!important;
+      margin:0!important;
+      font-size:16px!important;
+      line-height:1.4!important;
+      font-weight:800!important;
+      letter-spacing:-.2px!important;
+      color:#7b8491!important;
+      text-align:center!important;
+      white-space:nowrap!important;
+    }
+
+    /* 미리보기 높이 추가 확보 */
+    .canvas-card{
+      min-height:0!important;
+      flex:1 1 auto!important;
+    }
+
+    .canvas-area{
+      min-height:520px!important;
+    }
+
+    @media(max-width:1450px){
+      .canvas-toolbar{
+        grid-template-columns:minmax(150px,auto) minmax(300px,1fr)!important;
+      }
+
+      .zoom{
+        grid-column:1 / -1!important;
+        justify-content:flex-end!important;
+      }
+    }
+
+    @media(max-width:980px){
+      .canvas-toolbar{
+        grid-template-columns:1fr!important;
+      }
+
+      .spread-spec-line{
+        flex-wrap:wrap!important;
+        white-space:normal!important;
+        overflow:visible!important;
+      }
+
+      .zoom{
+        grid-column:auto!important;
+        justify-content:flex-start!important;
+        flex-wrap:wrap!important;
+        min-width:0!important;
+      }
+    }
+
+
+    /* v4.3 상단 가이드 DOM 완전 삭제 후 여백 정리 */
+    .workspace{
+      padding-top:10px!important;
+    }
+    .mode-tabs{
+      margin-top:0!important;
+    }
+
+
+    /* =========================================================
+       v4.4 파일 선택 후 파일명 중심의 컴팩트 상태 바
+       ========================================================= */
+
+    .file-change-btn{
+      border:1px solid #d8dee7;
+      background:#fff;
+      color:#4e5968;
+      border-radius:8px;
+      height:30px;
+      padding:0 11px;
+      font-size:10px;
+      font-weight:750;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+
+    .file-change-btn:hover{
+      border-color:#4e43f5;
+      color:#4e43f5;
+      background:#f7f6ff;
+    }
+
+    .upload-action-bar.has-file,
+    .upload-action-bar[data-file-ready="true"],
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)){
+      height:46px!important;
+      min-height:46px!important;
+      max-height:46px!important;
+      grid-template-columns:minmax(0,1fr) minmax(150px,184px)!important;
+      gap:8px!important;
+      margin-bottom:8px!important;
+    }
+
+    .upload-action-bar.has-file .upload-grid,
+    .upload-action-bar[data-file-ready="true"] .upload-grid,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload-grid,
+    .upload-action-bar.has-file .upload-panel.active,
+    .upload-action-bar[data-file-ready="true"] .upload-panel.active,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload-panel.active{
+      height:46px!important;
+      min-height:46px!important;
+      max-height:46px!important;
+    }
+
+    .upload-action-bar.has-file .upload,
+    .upload-action-bar[data-file-ready="true"] .upload,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload{
+      display:grid!important;
+      grid-template-columns:minmax(0,1fr) auto!important;
+      grid-template-rows:1fr!important;
+      align-items:center!important;
+      height:46px!important;
+      min-height:46px!important;
+      max-height:46px!important;
+      padding:7px 10px!important;
+      border-style:solid!important;
+      border-color:#d8dee7!important;
+      border-radius:11px!important;
+      background:#fff!important;
+      overflow:hidden!important;
+    }
+
+    /* 파일 선택 후 업로드 안내 요소는 모두 숨김 */
+    .upload-action-bar.has-file .upload .uicon,
+    .upload-action-bar[data-file-ready="true"] .upload .uicon,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload .uicon,
+    .upload-action-bar.has-file .upload strong,
+    .upload-action-bar[data-file-ready="true"] .upload strong,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload strong,
+    .upload-action-bar.has-file .upload p,
+    .upload-action-bar[data-file-ready="true"] .upload p,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload p{
+      display:none!important;
+    }
+
+    /* 파일명은 한 줄 전체 영역에 표시 */
+    .upload-action-bar.has-file .upload .fname,
+    .upload-action-bar[data-file-ready="true"] .upload .fname,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .upload .fname{
+      display:block!important;
+      grid-column:1!important;
+      grid-row:1!important;
+      min-width:0!important;
+      max-width:none!important;
+      width:auto!important;
+      padding:0!important;
+      margin:0!important;
+      background:transparent!important;
+      color:#27364b!important;
+      font-size:11px!important;
+      line-height:1.3!important;
+      font-weight:750!important;
+      white-space:nowrap!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+    }
+
+    .upload-action-bar.has-file .file-change-btn,
+    .upload-action-bar[data-file-ready="true"] .file-change-btn,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .file-change-btn{
+      display:block!important;
+      grid-column:2!important;
+      grid-row:1!important;
+      margin-left:10px!important;
+    }
+
+    .upload-action-bar.has-file .inspect-btn,
+    .upload-action-bar[data-file-ready="true"] .inspect-btn,
+    .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .inspect-btn{
+      height:46px!important;
+      min-height:46px!important;
+      max-height:46px!important;
+      font-size:11px!important;
+    }
+
+    @media(max-width:760px){
+      .upload-action-bar.has-file,
+      .upload-action-bar[data-file-ready="true"],
+      .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)){
+        grid-template-columns:1fr!important;
+        height:auto!important;
+        max-height:none!important;
+      }
+
+      .upload-action-bar.has-file .inspect-btn,
+      .upload-action-bar[data-file-ready="true"] .inspect-btn,
+      .upload-action-bar:has(.upload-panel.active .fname:not(.hidden)) .inspect-btn{
+        height:42px!important;
+        min-height:42px!important;
+      }
+    }
+
+
+    /* =========================================================
+       v4.5 내지 갈색·황토색 배경 완전 제거
+       ========================================================= */
+
+    /* 책 아래 깔리는 종이색 장식 제거 */
+    .spread-book,
+    .book-shell.reference-layout .spread-book{
+      background:transparent!important;
+      background-image:none!important;
+    }
+
+    .spread-book::before,
+    .spread-book:before,
+    .book-shell.reference-layout .spread-book::before,
+    .book-shell.reference-layout .spread-book:before{
+      display:none!important;
+      content:none!important;
+      background:none!important;
+      background-image:none!important;
+      box-shadow:none!important;
+    }
+
+    /* 가운데 종이색·책등 장식 제거 */
+    .book-spread::before,
+    .book-spread:before,
+    .book-spread.current::before,
+    .book-spread.current:before,
+    .book-shell.reference-layout .book-spread::before,
+    .book-shell.reference-layout .book-spread:before{
+      display:none!important;
+      content:none!important;
+      background:none!important;
+      background-image:none!important;
+      box-shadow:none!important;
+    }
+
+    /* 실제 페이지와 빈 페이지 모두 순수 흰색 */
+    .book-page-shell,
+    .book-shell.reference-layout .book-page-shell,
+    .book-page-shell.blank,
+    .book-shell.reference-layout .book-page-shell.blank{
+      background:#fff!important;
+      background-color:#fff!important;
+      background-image:none!important;
+    }
+
+    /* 앞표지·뒤표지도 동일한 흰색 배경 */
+    .book-shell.reference-layout .book-page-shell.blank.opening-guide,
+    .book-shell.reference-layout .book-page-shell.blank.closing-guide,
+    .book-page-shell.blank.cover-page{
+      background:#fff!important;
+      background-color:#fff!important;
+      background-image:none!important;
+    }
+
+    /* 빈 페이지의 체크무늬·종이 질감 제거 */
+    .book-page-shell.blank{
+      border-style:solid!important;
+      border-color:#111!important;
+    }
+
+    /* 페이지 내부 캔버스도 흰색으로 고정 */
+    .book-page-shell canvas{
+      background:#fff!important;
+    }
+
+
+    /* =========================================================
+       v4.6 사이드바 전환 시 내지 양면 렌더 안정화
+       ========================================================= */
+    .inner-book-render-root{
+      width:100%;
+      min-width:0;
+    }
+
+    .inner-spread-preview.show,
+    .inner-book-workbench,
+    .book-shell.reference-layout,
+    .book-shell.reference-layout .spread-stage,
+    .book-shell.reference-layout .spread-book,
+    .book-shell.reference-layout .book-spread{
+      min-width:0!important;
+    }
+
+    .book-shell.reference-layout .book-spread{
+      display:grid!important;
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+      width:max-content!important;
+      max-width:100%!important;
+    }
+
+    .book-shell.reference-layout .book-page-shell{
+      min-width:0!important;
+      flex:none!important;
+    }
+
+
+    /* =========================================================
+       v4.7 전체화면 툴바 및 양면 펼침 최종 안정화
+       ========================================================= */
+
+    /* 기본 상태에서는 종료 버튼 숨김 */
+    .canvas-toolbar .fullscreen-exit{
+      display:none!important;
+      position:static!important;
+      inset:auto!important;
+      transform:none!important;
+      margin:0!important;
+      height:36px!important;
+      min-height:36px!important;
+      padding:0 13px!important;
+      border:0!important;
+      border-radius:9px!important;
+      background:#191f28!important;
+      color:#fff!important;
+      box-shadow:none!important;
+      white-space:nowrap!important;
+      align-items:center!important;
+      gap:6px!important;
+      z-index:auto!important;
+    }
+
+    /* 양면 펼침은 언제나 정확히 두 열 유지 */
+    .book-shell.reference-layout .book-spread,
+    .book-shell.reference-layout .book-spread.current{
+      display:grid!important;
+      grid-template-columns:var(--inner-page-width) var(--inner-page-width)!important;
+      grid-template-rows:var(--inner-page-height)!important;
+      gap:0!important;
+      column-gap:0!important;
+      width:calc(var(--inner-page-width) * 2)!important;
+      min-width:calc(var(--inner-page-width) * 2)!important;
+      max-width:none!important;
+      overflow:visible!important;
+    }
+
+    .book-shell.reference-layout .book-page-shell{
+      width:var(--inner-page-width)!important;
+      min-width:var(--inner-page-width)!important;
+      max-width:var(--inner-page-width)!important;
+      height:var(--inner-page-height)!important;
+      min-height:var(--inner-page-height)!important;
+      max-height:var(--inner-page-height)!important;
+      box-sizing:border-box!important;
+      overflow:hidden!important;
+    }
+
+    .book-shell.reference-layout .spread-book,
+    .book-shell.reference-layout .spread-stage{
+      width:auto!important;
+      min-width:0!important;
+      max-width:none!important;
+      overflow:visible!important;
+    }
+
+    .inner-book-workbench{
+      overflow:visible!important;
+    }
+
+    /* 전체화면에서는 탭과 업로드 행을 완전히 숨김 */
+    .fullscreen-preview .mode-tabs,
+    .fullscreen-preview .upload-action-bar{
+      display:none!important;
+    }
+
+    .fullscreen-preview{
+      position:fixed!important;
+      inset:0!important;
+      z-index:9999!important;
+      width:100vw!important;
+      height:100vh!important;
+      padding:8px!important;
+      background:#f4f5f7!important;
+      box-sizing:border-box!important;
+      overflow:hidden!important;
+    }
+
+    .fullscreen-preview .canvas-card{
+      width:100%!important;
+      height:calc(100vh - 16px)!important;
+      min-height:0!important;
+      margin:0!important;
+      border-radius:12px!important;
+      overflow:hidden!important;
+    }
+
+    /* 제목/파일명은 좌측, 기능은 우측 한 줄 고정 */
+    .fullscreen-preview .canvas-toolbar{
+      display:grid!important;
+      grid-template-columns:minmax(220px,1fr) auto!important;
+      grid-template-rows:44px!important;
+      align-items:center!important;
+      column-gap:14px!important;
+      width:100%!important;
+      min-height:58px!important;
+      height:58px!important;
+      padding:7px 10px!important;
+      box-sizing:border-box!important;
+      overflow:visible!important;
+    }
+
+    .fullscreen-preview .canvas-title{
+      grid-column:1!important;
+      grid-row:1!important;
+      min-width:0!important;
+      overflow:hidden!important;
+    }
+
+    .fullscreen-preview .canvas-title-main{
+      display:flex!important;
+      align-items:center!important;
+      min-width:0!important;
+      gap:8px!important;
+    }
+
+    .fullscreen-preview .canvas-title-main strong{
+      flex:0 0 auto!important;
+      max-width:190px!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+      white-space:nowrap!important;
+    }
+
+    .fullscreen-preview .canvas-title-main span{
+      flex:1 1 auto!important;
+      min-width:0!important;
+      max-width:360px!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+      white-space:nowrap!important;
+    }
+
+    .fullscreen-preview .spread-spec-line{
+      display:none!important;
+    }
+
+    .fullscreen-preview .zoom{
+      grid-column:2!important;
+      grid-row:1!important;
+      display:flex!important;
+      align-items:center!important;
+      justify-content:flex-end!important;
+      flex-wrap:nowrap!important;
+      gap:6px!important;
+      min-width:max-content!important;
+      overflow:visible!important;
+    }
+
+    .fullscreen-preview #fullscreenBtn{
+      display:none!important;
+    }
+
+    .fullscreen-preview .canvas-toolbar .fullscreen-exit.show{
+      display:inline-flex!important;
+      position:static!important;
+      inset:auto!important;
+      margin-left:2px!important;
+    }
+
+    .fullscreen-preview .canvas-area{
+      height:calc(100vh - 126px)!important;
+      min-height:0!important;
+      overflow:auto!important;
+    }
+
+    .fullscreen-preview .canvas-footer{
+      min-height:52px!important;
+      max-height:60px!important;
+      overflow:hidden!important;
+    }
+
+    /* 결과 사이드바 전환 중에도 펼침 자체 폭은 변경하지 않고 중앙 배치 */
+    .app.results-collapsed .book-shell.reference-layout,
+    .app:not(.results-collapsed) .book-shell.reference-layout{
+      width:auto!important;
+      max-width:none!important;
+      justify-content:center!important;
+    }
+
+    @media(max-width:1180px){
+      .fullscreen-preview .canvas-toolbar{
+        grid-template-columns:minmax(160px,1fr) auto!important;
+      }
+
+      .fullscreen-preview .canvas-title-main span{
+        max-width:220px!important;
+      }
+
+      .fullscreen-preview .zoom{
+        gap:4px!important;
+      }
+
+      .fullscreen-preview .zoom .preview-view-btn,
+      .fullscreen-preview .zoom .reinspect-btn,
+      .fullscreen-preview .zoom .fullscreen-exit{
+        padding:0 9px!important;
+      }
+    }
+
 </style>
 </head>
 <body>
 <div class="app" id="appShell">
   <aside class="left">
     <div class="brand">
-      <div class="kicker">BARO PUBLISH POD · PROTOTYPE v2.7</div>
+      <div class="kicker">BARO PUBLISH POD · PROTOTYPE v4.7</div>
       <h1>표지·내지 파일 사전검수</h1>
       <p>제본 방식을 먼저 선택하면 제작 가능한 판형만 보여주고, 내지 사양에 따라 책등과 파일 규격을 자동 계산합니다.</p>
     </div>
@@ -1107,35 +3379,55 @@
   </aside>
 
   <main class="workspace">
-    <div class="topbar">
-      <div class="notice">
-        <span class="notice-i">i</span>
-        <div><b>가이드 기준 적용</b><br>빨간 점선은 실제 완성 크기의 재단선이며, 파일 가장자리와 재단선 사이 3mm는 잘려 나가는 재단 여분입니다. 보라색은 책등 경계이고, 양장에서는 파란색으로 꺾임선을 표시합니다.</div>
-      </div>
-      <div class="top-actions">
-        <button class="ghost" id="sampleBtn">오류 샘플 보기</button>
-        <button class="ghost" id="resultToggle">검수 결과</button>
-      </div>
-    </div>
-
-    <div class="mode-tabs">
+<div class="mode-tabs">
       <button class="active" data-mode="cover">표지 전개도</button>
       <button data-mode="inner">내지 규격</button>
     </div>
 
+    <div class="upload-action-bar">
+    <div class="upload-grid">
+      <div class="upload-panel active" id="coverUploadPanel" data-upload-mode="cover">
+        <div class="upload" id="coverDrop">
+          <div class="uicon">↥</div>
+          <strong>표지 파일을 업로드해 주세요</strong>
+          <p>전개도 형식의 PDF, JPG, PNG 파일</p>
+          <div class="fname hidden" id="coverName"></div>
+          <button class="file-change-btn hidden" id="coverChangeBtn" type="button">파일 변경</button>
+          <input type="file" id="coverInput" accept=".pdf,.jpg,.jpeg,.png" hidden>
+        </div>
+      </div>
+
+      <div class="upload-panel" id="innerUploadPanel" data-upload-mode="inner">
+        <div class="upload" id="innerDrop">
+          <div class="uicon">↥</div>
+          <strong>내지 파일을 업로드해 주세요</strong>
+          <p>모든 페이지가 포함된 PDF 파일</p>
+          <div class="fname hidden" id="innerName"></div>
+          <button class="file-change-btn hidden" id="innerChangeBtn" type="button">파일 변경</button>
+          <input type="file" id="innerInput" accept=".pdf" hidden>
+        </div>
+      </div>
+      
+    </div>
+    <button class="inspect-btn" id="inspectBtn" disabled>표지 파일 검수 시작</button>
+    </div>
+
     <div class="canvas-card">
       <div class="canvas-toolbar">
-        <div class="canvas-title"><strong id="canvasTitle">표지 전개도 미리보기</strong><span id="fileMeta">선택한 사양 기준</span></div>
+        <div class="canvas-title">
+          <div class="canvas-title-main"><strong id="canvasTitle">표지 전개도 미리보기</strong><span id="fileMeta">선택한 사양 기준</span></div>
+        </div>
+        <div class="spread-spec-line" id="spreadSpecSummary"></div>
         <div class="zoom">
           <button class="preview-view-btn" id="fitHeightBtn" type="button" title="화면 맞춤"><span aria-hidden="true">↕</span><span class="view-label">맞춤</span></button>
           <button class="preview-view-btn" id="expandPreviewBtn" type="button" title="미리보기 세로 확장"><span aria-hidden="true">↗</span><span class="view-label">확장</span></button>
           <button class="preview-view-btn" id="fullscreenBtn" type="button" title="전체화면"><span aria-hidden="true">⛶</span><span class="view-label">전체화면</span></button>
           <button class="reinspect-btn" id="toolbarInspectBtn" type="button" title="현재 파일 다시 검수" disabled><span aria-hidden="true">↻</span><span class="view-label">다시 검수</span></button>
           <button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">＋</button><button id="zoomReset">↺</button>
+          <button class="fullscreen-exit" id="fullscreenExitBtn" type="button"><span aria-hidden="true">✕</span><span class="view-label">전체화면 종료</span></button>
         </div>
       </div>
-
-      <div class="canvas-area" id="canvasArea">
+<div class="canvas-area" id="canvasArea">
         <div class="schematic" id="schematic">
           <div class="spread" id="spread"></div>
           <div class="bleed-outline" id="bleedOutline"></div>
@@ -1155,51 +3447,21 @@
           <p>표지와 내지 파일을 각각 분석하여<br>선택한 제작 사양과 비교합니다.</p>
         </div>
 
-        <div class="legend" id="legend">
-          <span><i class="red-i"></i>재단선</span>
-          <span><i class="purple-i"></i>책등 경계</span>
-          <span><i class="blue-i"></i>양장 꺾임선</span>
-        </div>
       </div>
 
       <div class="canvas-footer">
-        <span id="dimensionFooter">표지 필요 규격: 311.8 × 216mm</span>
-        <span>파일은 브라우저에서만 분석되며 서버에 저장하지 않습니다.</span>
+        <div class="footer-left">
+          <div class="legend" id="legend">
+            <span><i class="outer-i"></i>파일 외곽</span>
+            <span><i class="red-i"></i>실제 재단선</span>
+            <span><i class="purple-i"></i>책등·접지선</span>
+            <span><i class="blue-i"></i>양장 꺾임선</span>
+          </div>
+          <span id="dimensionFooter">표지 필요 규격: 311.8 × 216mm</span>
+        </div>
+        <span class="privacy-note">파일은 브라우저에서만 분석되며 서버에 저장하지 않습니다.</span>
       </div>
     </div>
-
-    <div class="upload-grid">
-      <div class="upload-panel active" id="coverUploadPanel" data-upload-mode="cover">
-        <div class="upload" id="coverDrop">
-          <div class="uicon">↥</div>
-          <strong>표지 파일을 업로드해 주세요</strong>
-          <p>전개도 형식의 PDF, JPG, PNG 파일</p>
-          <div class="fname hidden" id="coverName"></div>
-          <input type="file" id="coverInput" accept=".pdf,.jpg,.jpeg,.png" hidden>
-        </div>
-      </div>
-
-      <div class="upload-panel" id="innerUploadPanel" data-upload-mode="inner">
-        <div class="upload" id="innerDrop">
-          <div class="uicon">↥</div>
-          <strong>내지 파일을 업로드해 주세요</strong>
-          <p>모든 페이지가 포함된 PDF 파일</p>
-          <div class="fname hidden" id="innerName"></div>
-          <input type="file" id="innerInput" accept=".pdf" hidden>
-        </div>
-      </div>
-      <div class="balance-info hidden" id="balanceInfo">
-        <strong>본문 배치 균형 검사</strong>
-        글자와 이미지의 실제 분포를 분석해 좌우·상하 한쪽으로 과도하게 치우친 페이지를 찾습니다.
-        홀수·짝수 페이지의 제본 여백 차이는 허용하며, 디자인 의도가 필요한 항목은 ‘확인 필요’로 안내합니다.
-        <div class="balance-mini">
-          <span><b id="balanceChecked">0</b>분석 페이지</span>
-          <span><b id="balanceWarned">0</b>편향 페이지</span>
-          <span><b id="balanceOffset">0mm</b>평균 치우침</span>
-        </div>
-      </div>
-    </div>
-    <button class="inspect-btn" id="inspectBtn" disabled>표지 파일 검수 시작</button>
   </main>
 
   <aside class="right" id="resultPanel">
@@ -1227,7 +3489,6 @@
     <span class="count" id="sidebarIssueCount">0</span>
   </button>
 </div>
-<button class="fullscreen-exit" id="fullscreenExitBtn" type="button">전체화면 종료 ✕</button>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1260,7 +3521,8 @@ const papers=[
 const state={
   format:formats.find(x=>x.id==="A5"),binding:"perfect",paper:papers.find(x=>x.id==="ivory80"),
   pages:200,print:"bw",coverFile:null,innerFile:null,mode:"cover",zoom:1,
-  displayedFile:null,displayedType:null,coverInfo:null,innerInfo:null,innerBalance:null,coverInspected:false,innerInspected:false,innerSpreadIndex:0
+  displayedFile:null,displayedType:null,coverInfo:null,innerInfo:null,innerBalance:null,coverInspected:false,innerInspected:false,innerSpreadIndex:0,
+  innerViewOptions:{ruler:true,margin:true,paper:true,cut:true,spread:true}
 };
 const $=id=>document.getElementById(id);
 
@@ -1401,6 +3663,21 @@ function updateSpec(){
     ?`표지 필요 규격: ${fmt(s.cover.w)} × ${fmt(s.cover.h)}mm`
     :`내지 필요 규격: ${fmt(s.inner.w)} × ${fmt(s.inner.h)}mm`;
 
+  const spreadSummary=$("spreadSpecSummary");
+  if(spreadSummary){
+    if(state.mode==="cover"){
+      spreadSummary.classList.remove("hidden");
+      spreadSummary.innerHTML=
+        `<span><em>완성 크기</em><b>${fmt(s.cover.w)} × ${fmt(s.cover.h)}mm</b></span>`+
+        `<i></i><span><em>책등</em><b>${fmt(s.spine)}mm</b></span>`+
+        `<i></i><span><em>제본</em><b>${bindingName()}</b></span>`+
+        `<i></i><span><em>재단여분</em><b>${state.binding==="hard"?"25mm":"3mm"}</b></span>`;
+    }else{
+      spreadSummary.classList.add("hidden");
+      spreadSummary.innerHTML="";
+    }
+  }
+
   $("spineOutput").value=fmt(s.spine);
   if(state.binding==="hard"){
     const paperRaw=rawPaperBlock();
@@ -1487,7 +3764,21 @@ document.querySelectorAll(".mode-tabs button").forEach(b=>b.onclick=()=>{
 
 function setupDrop(zoneId,inputId,nameId,key){
   const z=$(zoneId),i=$(inputId),n=$(nameId);
-  z.onclick=()=>i.click();
+  const changeBtn=$(key==="cover"?"coverChangeBtn":"innerChangeBtn");
+
+  z.onclick=e=>{
+    if(e.target.closest(".file-change-btn")) return;
+    i.click();
+  };
+
+  if(changeBtn){
+    changeBtn.onclick=e=>{
+      e.stopPropagation();
+      i.value="";
+      i.click();
+    };
+  }
+
   ["dragenter","dragover"].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.add("drag")}));
   ["dragleave","drop"].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.remove("drag")}));
   z.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)setUpload(f,key,n)});
@@ -1501,6 +3792,10 @@ function setUpload(file,key,nameEl){
   else {state.innerInspected=false;state.innerSpreadIndex=0;}
   nameEl.textContent=file.name;
   nameEl.classList.remove("hidden");
+  const changeBtn=$(key==="cover"?"coverChangeBtn":"innerChangeBtn");
+  if(changeBtn) changeBtn.classList.remove("hidden");
+  const uploadBar=document.querySelector(".upload-action-bar");
+  if(uploadBar) uploadBar.dataset.fileReady="true";
   updateInspectButton();
 }
 setupDrop("coverDrop","coverInput","coverName","cover");
@@ -1665,6 +3960,15 @@ function createInnerGuideOverlay(width,height,pageNumber,isLeft){
   cutBox.style.height=`${height-(6/state.innerInfo.h*height)}px`;
   overlay.appendChild(cutBox);
 
+  const margin=state.format.id==="A4"?18:15;
+  const marginBox=document.createElement("div");
+  marginBox.className="page-margin-box";
+  marginBox.style.left=`${margin/state.innerInfo.w*width}px`;
+  marginBox.style.top=`${margin/state.innerInfo.h*height}px`;
+  marginBox.style.width=`${width-(margin*2/state.innerInfo.w*width)}px`;
+  marginBox.style.height=`${height-(margin*2/state.innerInfo.h*height)}px`;
+  overlay.appendChild(marginBox);
+
   const gutter=document.createElement("div");
   gutter.className="page-center-gutter";
   gutter.style.left=isLeft?`${width-1}px`:`0px`;
@@ -1672,19 +3976,89 @@ function createInnerGuideOverlay(width,height,pageNumber,isLeft){
 
   const chip=document.createElement("div");
   chip.className="page-number-chip";
-  chip.textContent=`${pageNumber}페이지 · ${pageNumber%2===1?"우측":"좌측"}`;
+  chip.textContent=`${pageNumber}페이지`;
   overlay.appendChild(chip);
 
   return overlay;
 }
 
-function buildBlankPage(width,height,side,label){
+function buildInnerRuler(info,pageWidth,pageHeight){
+  const ruler=document.createElement("div");
+  ruler.className="inner-ruler";
+
+  const top=document.createElement("div");
+  top.className="inner-ruler-top";
+  const totalWidth=pageWidth*2;
+  const halfMm=info.w;
+  for(let mm=0;mm<=Math.floor(halfMm/10)*10;mm+=10){
+    const leftTick=document.createElement("span");
+    leftTick.className="ruler-tick";
+    leftTick.style.left=`${50-(mm/(halfMm*2)*100)}%`;
+    leftTick.textContent=String(mm);
+    top.appendChild(leftTick);
+
+    if(mm>0){
+      const rightTick=document.createElement("span");
+      rightTick.className="ruler-tick";
+      rightTick.style.left=`${50+(mm/(halfMm*2)*100)}%`;
+      rightTick.textContent=String(mm);
+      top.appendChild(rightTick);
+    }
+  }
+
+  const side=document.createElement("div");
+  side.className="inner-ruler-side";
+  for(let mm=10;mm<=Math.floor(info.h/10)*10;mm+=10){
+    const tick=document.createElement("span");
+    tick.className="ruler-tick";
+    tick.style.top=`${mm/info.h*100}%`;
+    tick.textContent=String(mm);
+    side.appendChild(tick);
+  }
+
+  ruler.appendChild(top);
+  ruler.appendChild(side);
+  return ruler;
+}
+
+function createInnerViewToolbar(info){
+  const toolbar=document.createElement("div");
+  toolbar.className="inner-view-toolbar";
+
+  const items=[
+    ["ruler","눈금자"],
+    ["margin","권장 여백"],
+    ["paper","종이 크기"],
+    ["cut","재단선"],
+    ["spread","양면 보기"]
+  ];
+
+  items.forEach(([key,label])=>{
+    const item=document.createElement("label");
+    item.className="inner-view-toggle";
+    item.innerHTML=`<span>${label}</span><input type="checkbox" ${state.innerViewOptions[key]?"checked":""}><i></i>`;
+    const input=item.querySelector("input");
+    input.addEventListener("change",()=>{
+      state.innerViewOptions[key]=input.checked;
+      renderInnerBookPreview(info);
+    });
+    toolbar.appendChild(item);
+  });
+
+  return toolbar;
+}
+
+function buildBlankPage(width,height,side,label,kind="blank"){
   const blank=document.createElement("div");
-  const isCover = label==="앞표지" || label==="뒤표지";
-  blank.className=`book-page-shell blank ${side}${isCover ? " cover-page" : ""}`;
+  blank.className=`book-page-shell blank ${side} ${kind}`;
   blank.style.width=`${width}px`;
   blank.style.height=`${height}px`;
-  blank.textContent=label;
+
+  const message=document.createElement("div");
+  message.className="blank-page-message";
+  message.textContent=label;
+  blank.appendChild(message);
+
   return blank;
 }
 
@@ -1748,15 +4122,17 @@ async function getRenderedInnerPage(info,pageNum,scale){
 function getInnerSpreadScale(info){
   const canvasArea=$("canvasArea");
   const baseVp=info.page.getViewport({scale:1});
-  const availableW=Math.max(760, canvasArea.clientWidth-220);
-  const availableH=Math.max(520, canvasArea.clientHeight-44);
-  const targetPageWidth=Math.max(300, Math.min(470, Math.floor(availableW/2)));
-  let scale=targetPageWidth/baseVp.width;
-  const pageHeightAtScale=baseVp.height*scale;
-  if(pageHeightAtScale>availableH){
-    scale=availableH/baseVp.height;
-  }
-  return scale;
+  const horizontalPadding=110;
+  const verticalPadding=138;
+
+  const availableSpreadW=Math.max(560,canvasArea.clientWidth-horizontalPadding);
+  const availablePageW=availableSpreadW/2;
+  const availablePageH=Math.max(360,canvasArea.clientHeight-verticalPadding);
+
+  const widthScale=availablePageW/baseVp.width;
+  const heightScale=availablePageH/baseVp.height;
+
+  return Math.max(.4,Math.min(widthScale,heightScale,1.65));
 }
 
 async function createSpreadDom(info, spreadIndex){
@@ -1772,6 +4148,12 @@ async function createSpreadDom(info, spreadIndex){
 
   const spread=document.createElement("div");
   spread.className="book-spread current";
+  spread.style.setProperty("--inner-page-width",`${blankWidth}px`);
+  spread.style.setProperty("--inner-page-height",`${blankHeight}px`);
+  spread.style.width=`${blankWidth*2}px`;
+  spread.style.minWidth=`${blankWidth*2}px`;
+  spread.style.maxWidth=`${blankWidth*2}px`;
+  spread.style.gridTemplateColumns=`${blankWidth}px ${blankWidth}px`;
 
   const spreadChip=document.createElement("div");
   spreadChip.className="spread-chip";
@@ -1783,27 +4165,35 @@ async function createSpreadDom(info, spreadIndex){
   if(leftPage){
     const leftData=await getRenderedInnerPage(info,leftPage,scale);
     const pageShell=document.createElement("div");
-    pageShell.className="book-page-shell left";
+    pageShell.className=`book-page-shell left${state.innerViewOptions.paper?" show-paper":""}`;
     pageShell.style.width=`${leftData.width}px`;
     pageShell.style.height=`${leftData.height}px`;
     pageShell.appendChild(copyRenderedCanvas(leftData.canvas));
     pageShell.appendChild(createInnerGuideOverlay(leftData.width,leftData.height,leftPage,true));
     spread.appendChild(pageShell);
   }else{
-    spread.appendChild(buildBlankPage(blankWidth,blankHeight,"left","앞표지"));
+    spread.appendChild(
+      buildBlankPage(
+        blankWidth,
+        blankHeight,
+        "left",
+        "앞표지",
+        "opening-guide"
+      )
+    );
   }
 
   if(rightPage){
     const rightData=await getRenderedInnerPage(info,rightPage,scale);
     const pageShell=document.createElement("div");
-    pageShell.className="book-page-shell right";
+    pageShell.className=`book-page-shell right${state.innerViewOptions.paper?" show-paper":""}`;
     pageShell.style.width=`${rightData.width}px`;
     pageShell.style.height=`${rightData.height}px`;
     pageShell.appendChild(copyRenderedCanvas(rightData.canvas));
     pageShell.appendChild(createInnerGuideOverlay(rightData.width,rightData.height,rightPage,false));
     spread.appendChild(pageShell);
   }else{
-    spread.appendChild(buildBlankPage(blankWidth,blankHeight,"right","뒤표지"));
+    spread.appendChild(buildBlankPage(blankWidth,blankHeight,"right","뒤표지","closing-guide"));
   }
 
   const shadowPrev=document.createElement("div");
@@ -1866,6 +4256,7 @@ async function jumpToInnerPage(info, pageNum){
 }
 
 async function renderInnerBookPreview(info){
+  const generation=++innerPreviewRenderGeneration;
   const holder=$("innerSpreadPreview");
   const filePreview=$("filePreview");
   const canvasArea=$("canvasArea");
@@ -1873,7 +4264,6 @@ async function renderInnerBookPreview(info){
   const guideOverlay=$("guideOverlay");
 
   holder.dataset.loading="1";
-  holder.innerHTML="";
   holder.classList.add("show");
   previewCanvas.style.display="none";
   guideOverlay.style.display="none";
@@ -1884,103 +4274,117 @@ async function renderInnerBookPreview(info){
   if(state.innerSpreadIndex<0) state.innerSpreadIndex=0;
   if(state.innerSpreadIndex>spreads.length-1) state.innerSpreadIndex=spreads.length-1;
 
+  // 화면에 바로 그리지 않고 별도 컨테이너에서 좌우 페이지를 모두 완성합니다.
+  const nextRoot=document.createElement("div");
+  nextRoot.className="inner-book-render-root";
+
+  const workbench=document.createElement("div");
+  workbench.className="inner-book-workbench";
+  nextRoot.appendChild(workbench);
+
+  workbench.appendChild(createInnerViewToolbar(info));
+
   const outerShell=document.createElement("div");
-  outerShell.className="book-shell";
-  holder.appendChild(outerShell);
-
-  const navWrap=document.createElement("div");
-  navWrap.className="spread-viewer";
-  outerShell.appendChild(navWrap);
-
-  const prevBtn=document.createElement("button");
-  prevBtn.className="spread-nav-btn";
-  prevBtn.type="button";
-  prevBtn.innerHTML="‹";
-  prevBtn.title="이전 펼침 보기";
-  prevBtn.disabled=state.innerSpreadIndex===0;
-  prevBtn.onclick=()=>goToInnerSpread(info,-1);
-  navWrap.appendChild(prevBtn);
+  outerShell.className="book-shell reference-layout";
+  outerShell.classList.toggle("hide-ruler",!state.innerViewOptions.ruler);
+  outerShell.classList.toggle("hide-margin",!state.innerViewOptions.margin);
+  outerShell.classList.toggle("hide-paper",!state.innerViewOptions.paper);
+  outerShell.classList.toggle("hide-cut",!state.innerViewOptions.cut);
+  workbench.appendChild(outerShell);
 
   const stage=document.createElement("div");
   stage.className="spread-stage";
   stage.id="innerSpreadStage";
-  navWrap.appendChild(stage);
+  outerShell.appendChild(stage);
 
-  const nextBtn=document.createElement("button");
-  nextBtn.className="spread-nav-btn";
-  nextBtn.type="button";
-  nextBtn.innerHTML="›";
-  nextBtn.title="다음 펼침 보기";
-  nextBtn.disabled=state.innerSpreadIndex===spreads.length-1;
-  nextBtn.onclick=()=>goToInnerSpread(info,1);
-  navWrap.appendChild(nextBtn);
+  try{
+    const spreadIndexAtStart=state.innerSpreadIndex;
+    const spreadData=await createSpreadDom(info,spreadIndexAtStart);
 
-  const spreadData=await createSpreadDom(info,state.innerSpreadIndex);
-  stage.appendChild(spreadData.shell);
-
-  const jumpBar=document.createElement("div");
-  jumpBar.className="page-jump-bar";
-
-  const group=document.createElement("div");
-  group.className="page-jump-group";
-
-  const miniPrev=document.createElement("button");
-  miniPrev.className="page-jump-arrow";
-  miniPrev.type="button";
-  miniPrev.innerHTML="‹";
-  miniPrev.disabled=state.innerSpreadIndex===0;
-  miniPrev.title="이전 펼침";
-  miniPrev.onclick=()=>goToInnerSpread(info,-1);
-  group.appendChild(miniPrev);
-
-  const center=document.createElement("div");
-  center.className="page-jump-center";
-
-  const input=document.createElement("input");
-  input.className="page-jump-input";
-  input.type="number";
-  input.min="1";
-  input.max=String(info.pages);
-  input.step="1";
-  input.value=String(spreadData.rightPage || 1);
-  input.title="이동할 페이지 번호";
-  center.appendChild(input);
-
-  const total=document.createElement("span");
-  total.className="page-jump-total";
-  total.textContent=`/ ${info.pages}`;
-  center.appendChild(total);
-
-  group.appendChild(center);
-
-  const miniNext=document.createElement("button");
-  miniNext.className="page-jump-arrow";
-  miniNext.type="button";
-  miniNext.innerHTML="›";
-  miniNext.disabled=state.innerSpreadIndex===spreads.length-1;
-  miniNext.title="다음 펼침";
-  miniNext.onclick=()=>goToInnerSpread(info,1);
-  group.appendChild(miniNext);
-
-  input.addEventListener("keydown",e=>{
-    if(e.key==="Enter"){
-      e.preventDefault();
-      jumpToInnerPage(info, input.value);
+    // 그 사이 더 최신 렌더 요청이 시작됐거나 페이지가 바뀌었으면 폐기합니다.
+    if(generation!==innerPreviewRenderGeneration || spreadIndexAtStart!==state.innerSpreadIndex){
+      return;
     }
-  });
 
-  jumpBar.appendChild(group);
+    const currentSpread=spreadData.shell.querySelector(".book-spread");
+    if(!state.innerViewOptions.spread){
+      currentSpread.classList.add("single-page-mode");
+    }
+    stage.appendChild(spreadData.shell);
 
-  const goBtn=document.createElement("button");
-  goBtn.className="page-jump-btn";
-  goBtn.type="button";
-  goBtn.textContent="이 페이지로 이동";
-  goBtn.onclick=()=>jumpToInnerPage(info, input.value);
-  jumpBar.appendChild(goBtn);
+    const pageShell=spreadData.shell.querySelector(".book-page-shell:not(.blank)");
+    if(pageShell){
+      const pageWidth=parseFloat(pageShell.style.width)||pageShell.offsetWidth;
+      const pageHeight=parseFloat(pageShell.style.height)||pageShell.offsetHeight;
+      outerShell.appendChild(buildInnerRuler(info,pageWidth,pageHeight));
+    }
 
-  outerShell.appendChild(jumpBar);
+    const jumpBar=document.createElement("div");
+    jumpBar.className="page-jump-bar bottom-center";
 
-  holder.dataset.loading="0";
+    const miniPrev=document.createElement("button");
+    miniPrev.className="page-jump-arrow";
+    miniPrev.type="button";
+    miniPrev.innerHTML="‹";
+    miniPrev.disabled=state.innerSpreadIndex===0;
+    miniPrev.title="이전 펼침";
+    miniPrev.onclick=()=>goToInnerSpread(info,-1);
+    jumpBar.appendChild(miniPrev);
+
+    const input=document.createElement("input");
+    input.className="page-jump-input";
+    input.type="number";
+    input.min="1";
+    input.max=String(info.pages);
+    input.step="1";
+    input.value=String(spreadData.leftPage || spreadData.rightPage || 1);
+    input.title="이동할 페이지 번호";
+    jumpBar.appendChild(input);
+
+    const total=document.createElement("span");
+    total.className="page-jump-total";
+    total.textContent=`/ ${info.pages}`;
+    jumpBar.appendChild(total);
+
+    const miniNext=document.createElement("button");
+    miniNext.className="page-jump-arrow";
+    miniNext.type="button";
+    miniNext.innerHTML="›";
+    miniNext.disabled=state.innerSpreadIndex===spreads.length-1;
+    miniNext.title="다음 펼침";
+    miniNext.onclick=()=>goToInnerSpread(info,1);
+    jumpBar.appendChild(miniNext);
+
+    input.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){
+        e.preventDefault();
+        jumpToInnerPage(info,input.value);
+      }
+    });
+    input.addEventListener("change",()=>jumpToInnerPage(info,input.value));
+
+    workbench.appendChild(jumpBar);
+
+    // 좌우 페이지가 모두 생성됐는지 확인한 후 최신 결과만 한 번에 교체합니다.
+    const renderedPages=currentSpread.querySelectorAll(".book-page-shell");
+    if(renderedPages.length!==2){
+      throw new Error(`양면 펼침 생성 실패: ${renderedPages.length}개 페이지`);
+    }
+
+    if(generation===innerPreviewRenderGeneration){
+      holder.replaceChildren(...nextRoot.childNodes);
+      holder.dataset.spreadIndex=String(spreadIndexAtStart);
+      holder.dataset.pageCount=String(renderedPages.length);
+    }
+  }catch(error){
+    if(generation===innerPreviewRenderGeneration){
+      console.error("내지 펼침 렌더링 실패",error);
+    }
+  }finally{
+    if(generation===innerPreviewRenderGeneration){
+      holder.dataset.loading="0";
+    }
+  }
 }
 async function renderFile(info,type){
   const filePreview=$("filePreview");
@@ -1993,7 +4397,8 @@ async function renderFile(info,type){
     $("schematic").style.display="none";
     $("emptyState").classList.add("hidden");
     filePreview.style.display="block";
-    filePreview.style.transform=`scale(${state.zoom})`;
+    state.zoom=1;
+    filePreview.style.transform="none";
     await renderInnerBookPreview(info);
     return;
   }
@@ -2066,10 +4471,54 @@ function drawFileGuides(info){
   };
 
   const addNote=(message,isBad=false)=>{
-    const n=document.createElement("div");
-    n.className=`guide-note${isBad?" bad":""}`;
-    n.textContent=message;
-    overlay.appendChild(n);
+    // 상세 오류는 우측 검수 결과 패널에서만 안내합니다.
+  };
+
+  const addCoverRect=(x,y,w,h,cls,label="")=>{
+    const box=document.createElement("div");
+    box.className=cls;
+    box.style.left=`${x*scaleX}px`;
+    box.style.top=`${y*scaleY}px`;
+    box.style.width=`${Math.max(0,w*scaleX)}px`;
+    box.style.height=`${Math.max(0,h*scaleY)}px`;
+    overlay.appendChild(box);
+    if(label){
+      const badge=document.createElement("div");
+      badge.className="cover-guide-caption";
+      badge.textContent=label;
+      badge.style.left=`${x*scaleX+10}px`;
+      badge.style.top=`${y*scaleY+9}px`;
+      overlay.appendChild(badge);
+    }
+    return box;
+  };
+
+  const addCoverSection=(startMm,endMm,label,kind="page")=>{
+    const section=document.createElement("div");
+    section.className=`cover-section-label ${kind}`;
+    section.style.left=`${((startMm+endMm)/2)*scaleX}px`;
+    section.textContent=label;
+    overlay.appendChild(section);
+  };
+
+  const addBleedMeasure=(bleedMm)=>{
+    const pxX=bleedMm*scaleX;
+    const pxY=bleedMm*scaleY;
+
+    const horizontal=document.createElement("div");
+    horizontal.className="bleed-measure horizontal";
+    horizontal.style.left="0px";
+    horizontal.style.top=`${Math.max(6,pxY/2)}px`;
+    horizontal.style.width=`${pxX}px`;
+    horizontal.innerHTML=`<span>${fmt(bleedMm)}mm</span>`;
+    overlay.appendChild(horizontal);
+
+    const vertical=document.createElement("div");
+    vertical.className="bleed-measure vertical";
+    vertical.style.left=`${Math.max(6,pxX/2)}px`;
+    vertical.style.top="0px";
+    vertical.style.height=`${pxY}px`;
+    overlay.appendChild(vertical);
   };
 
   if(state.mode==="inner"){
@@ -2125,48 +4574,81 @@ function drawFileGuides(info){
   const f=state.format;
   const s=specs();
 
-  if(state.binding==="perfect"){
-    // 무선: 파일 외곽에서 사방 3mm 안쪽이 완성 재단선
-    addV(3,"red","왼쪽 재단선");
-    addV(expected.w-3,"red","오른쪽 재단선");
-    addH(3,"","위 재단선");
-    addH(expected.h-3,"","아래 재단선");
+  // 파일 외곽은 업로드된 파일의 실제 크기이며, 점선은 제작 후 남는 실제 재단선입니다.
+  addCoverRect(0,0,actual.w,actual.h,"cover-file-outline");
 
-    // 뒷표지 | 책등 | 앞표지 경계
-    addV(3+f.w,"","책등 시작");
-    addV(3+f.w+s.spine,"","책등 끝");
+  if(state.binding==="perfect"||state.binding==="flap"){
+    const bleed=3;
+    addCoverRect(
+      bleed,
+      bleed,
+      Math.max(0,actual.w-bleed*2),
+      Math.max(0,actual.h-bleed*2),
+      "cover-trim-box",
+      "여분 3mm · 재단 오차 보정 · 사방"
+    );
+    addBleedMeasure(bleed);
 
-  }else if(state.binding==="flap"){
-    const fw=flapWidth();
+    if(state.binding==="perfect"){
+      const backStart=bleed;
+      const backEnd=backStart+f.w;
+      const spineEnd=backEnd+s.spine;
+      const frontEnd=spineEnd+f.w;
 
-    // 외곽 사방 3mm 재단선
-    addV(3,"red","왼쪽 재단선");
-    addV(expected.w-3,"red","오른쪽 재단선");
-    addH(3,"","위 재단선");
-    addH(expected.h-3,"","아래 재단선");
+      addV(backEnd,"spine");
+      addV(spineEnd,"spine");
 
-    // 날개 접지 및 책등 경계
-    addV(3+fw,"","뒷날개 접지");
-    addV(3+fw+f.w,"","책등 시작");
-    addV(3+fw+f.w+s.spine,"","책등 끝");
-    addV(3+fw+f.w+s.spine+f.w,"","앞날개 접지");
+      addCoverSection(backStart,backEnd,`뒷표지 ${fmt(f.w)}mm`);
+      addCoverSection(backEnd,spineEnd,`책등 ${fmt(s.spine)}mm`,"spine");
+      addCoverSection(spineEnd,frontEnd,`앞표지 ${fmt(f.w)}mm`);
+    }else{
+      const fw=flapWidth();
+      const backFlapStart=bleed;
+      const backStart=backFlapStart+fw;
+      const backEnd=backStart+f.w;
+      const spineEnd=backEnd+s.spine;
+      const frontEnd=spineEnd+f.w;
+      const frontFlapEnd=frontEnd+fw;
 
+      addV(backStart,"fold");
+      addV(backEnd,"spine");
+      addV(spineEnd,"spine");
+      addV(frontEnd,"fold");
+
+      addCoverSection(backFlapStart,backStart,`뒷날개 ${fmt(fw)}mm`,"flap");
+      addCoverSection(backStart,backEnd,`뒷표지 ${fmt(f.w)}mm`);
+      addCoverSection(backEnd,spineEnd,`책등 ${fmt(s.spine)}mm`,"spine");
+      addCoverSection(spineEnd,frontEnd,`앞표지 ${fmt(f.w)}mm`);
+      addCoverSection(frontEnd,frontFlapEnd,`앞날개 ${fmt(fw)}mm`,"flap");
+    }
   }else{
-    // 양장: 바깥 25mm는 안쪽으로 말려 들어가는 싸바리 여분
-    addV(25,"blue","왼쪽 여분 경계");
-    addV(expected.w-25,"blue","오른쪽 여분 경계");
-    addH(25,"blue","위 여분 경계");
-    addH(expected.h-25,"blue","아래 여분 경계");
+    const wrap=25;
+    addCoverRect(
+      wrap,
+      wrap,
+      Math.max(0,actual.w-wrap*2),
+      Math.max(0,actual.h-wrap*2),
+      "hard-cover-safe-box",
+      "양장 싸바리 여분 25mm · 안쪽으로 말리는 영역"
+    );
 
-    const backEnd=25+(f.w-3);
+    const backStart=wrap;
+    const backEnd=backStart+(f.w-3);
     const leftHingeEnd=backEnd+10;
     const spineEnd=leftHingeEnd+s.spine;
     const rightHingeEnd=spineEnd+10;
+    const frontEnd=rightHingeEnd+(f.w-3);
 
-    addV(backEnd,"blue","왼쪽 꺾임 시작");
-    addV(leftHingeEnd,"","책등 시작");
-    addV(spineEnd,"","책등 끝");
-    addV(rightHingeEnd,"blue","오른쪽 꺾임 끝");
+    addV(backEnd,"blue");
+    addV(leftHingeEnd,"spine");
+    addV(spineEnd,"spine");
+    addV(rightHingeEnd,"blue");
+
+    addCoverSection(backStart,backEnd,`뒷표지 ${fmt(f.w-3)}mm`);
+    addCoverSection(backEnd,leftHingeEnd,"꺾임 10mm","hinge");
+    addCoverSection(leftHingeEnd,spineEnd,`책등 ${fmt(s.spine)}mm`,"spine");
+    addCoverSection(spineEnd,rightHingeEnd,"꺾임 10mm","hinge");
+    addCoverSection(rightHingeEnd,frontEnd,`앞표지 ${fmt(f.w-3)}mm`);
   }
 
   const dw=actual.w-expected.w;
@@ -2318,10 +4800,6 @@ async function inspect(){
       const balance=info.balanceSummary;
       state.innerBalance=balance;
       if(balance&&balance.analyzed>0){
-        $("balanceInfo").classList.remove("hidden");
-        $("balanceChecked").textContent=balance.analyzed;
-        $("balanceWarned").textContent=balance.warned;
-        $("balanceOffset").textContent=`${balance.avgOffset.toFixed(1)}mm`;
 
         if(balance.severe>0){
           bad++;
@@ -2435,6 +4913,22 @@ function updateInspectButton(){
   $("inspectBtn").disabled=!hasFile;
   $("toolbarInspectBtn").disabled=!hasFile;
 
+  const uploadBar=document.querySelector(".upload-action-bar");
+  if(uploadBar){
+    uploadBar.classList.toggle("has-file",hasFile);
+    uploadBar.classList.toggle("is-inspected",inspected);
+    uploadBar.dataset.fileReady=hasFile?"true":"false";
+  }
+  const activeDrop=$(isCover?"coverDrop":"innerDrop");
+  if(activeDrop){
+    activeDrop.classList.toggle("has-file",hasFile);
+  }
+
+  const activeChangeBtn=$(isCover?"coverChangeBtn":"innerChangeBtn");
+  if(activeChangeBtn){
+    activeChangeBtn.classList.toggle("hidden",!hasFile);
+  }
+
   if(!hasFile){
     $("inspectBtn").textContent=isCover?"표지 파일 검수 시작":"내지 파일 검수 시작";
     $("toolbarInspectBtn").querySelector(".view-label").textContent="다시 검수";
@@ -2503,7 +4997,8 @@ function collapseSidebar(){
     $("resultPanel").classList.remove("open");
   }
   updateSidebarControls();
-  setTimeout(()=>refreshCurrentPreviewLayout(60), 30);
+  queuePreviewLayoutRefresh(180);
+  setTimeout(()=>queuePreviewLayoutRefresh(80),360);
 }
 function expandSidebar(){
   if(resultsOverlayMode()){
@@ -2512,13 +5007,14 @@ function expandSidebar(){
     $("appShell").classList.remove("results-collapsed");
   }
   updateSidebarControls();
-  setTimeout(()=>refreshCurrentPreviewLayout(60), 30);
+  queuePreviewLayoutRefresh(180);
+  setTimeout(()=>queuePreviewLayoutRefresh(80),360);
 }
 function toggleSidebar(){
   if(resultsOverlayMode()){
     $("resultPanel").classList.toggle("open");
     updateSidebarControls();
-    setTimeout(()=>refreshCurrentPreviewLayout(60), 30);
+    queuePreviewLayoutRefresh(120);
   }else if($("appShell").classList.contains("results-collapsed")){
     expandSidebar();
   }else{
@@ -2532,33 +5028,25 @@ function openResults(){
     $("appShell").classList.remove("results-collapsed");
   }
   updateSidebarControls();
-  setTimeout(()=>refreshCurrentPreviewLayout(60), 30);
+  queuePreviewLayoutRefresh(180);
+  setTimeout(()=>queuePreviewLayoutRefresh(80),360);
 }
-$("resultToggle").onclick=toggleSidebar;
 $("sidebarCollapseBtn").onclick=collapseSidebar;
 $("sidebarRestoreBtn").onclick=expandSidebar;
 window.addEventListener("resize",()=>{
-  if(resultsOverlayMode()){
+  const overlay=resultsOverlayMode();
+
+  if(overlay){
     $("appShell").classList.remove("results-collapsed");
   }else{
     $("resultPanel").classList.remove("open");
   }
+
   updateSidebarControls();
-  setTimeout(()=>refreshCurrentPreviewLayout(60), 30);
+  queuePreviewLayoutRefresh(180);
 });
-$("sampleBtn").onclick=()=>{
-  const exp=specs().cover;state.coverInfo={w:exp.w-1.8,h:exp.h,pages:1};
-  $("results").innerHTML=[
-    makeResult("bad","표지 가로 크기를 수정해 주세요",`현재 ${fmt(exp.w-1.8)} × ${fmt(exp.h)}mm · 필요 ${fmt(exp.w)} × ${fmt(exp.h)}mm`,`가로 크기가 1.8mm 부족합니다. 선택한 판형과 책등 두께를 다시 확인해 주세요.`),
-    makeResult("warn","재단선 주변의 주요 내용을 확인해 주세요","주요 글자와 로고가 재단선이나 책등·접지선에 너무 가깝지 않은지 확인이 필요합니다.")
-  ].join("");
-  $("badCount").textContent=1;$("warnCount").textContent=1;$("okCount").textContent=0;$("sidebarIssueCount").textContent=2;
-  $("resultTitle").textContent="수정이 필요한 항목이 1개 있습니다";$("resultDesc").textContent="표지 크기 오류 샘플 결과입니다.";openResults();
-};
 $("resetBtn").onclick=()=>{
   state.coverFile=null;state.innerFile=null;state.coverInfo=null;state.innerInfo=null;state.innerBalance=null;state.coverInspected=false;state.innerInspected=false;state.innerSpreadIndex=0;
-  $("balanceInfo").classList.add("hidden");
-  $("balanceChecked").textContent="0";$("balanceWarned").textContent="0";$("balanceOffset").textContent="0mm";
   ["coverInput","innerInput"].forEach(id=>$(id).value="");["coverName","innerName"].forEach(id=>$(id).classList.add("hidden"));
   $("fileMeta").textContent="선택한 사양 기준";
   renderSchematic();
@@ -2577,6 +5065,13 @@ function currentPreviewElement(){
   return $("filePreview").style.display==="block"?$("filePreview"):$("schematic");
 }
 function fitPreviewHeight(){
+  if(state.mode==="inner" && $("innerSpreadPreview").classList.contains("show")){
+    // 내지는 현재 화면 크기에 맞춰 PDF 자체를 재렌더링하므로 별도 transform 확대를 사용하지 않습니다.
+    state.zoom=1;
+    applyZoom();
+    return;
+  }
+
   const area=$("canvasArea");
   const el=currentPreviewElement();
   const rawHeight=el.offsetHeight||1;
@@ -2587,40 +5082,134 @@ function fitPreviewHeight(){
   applyZoom();
   toast("미리보기를 현재 화면에 맞췄습니다.");
 }
-async function refreshCurrentPreviewLayout(delay=160){
-  await new Promise(resolve=>setTimeout(resolve,delay));
-  if(state.mode==="inner" && state.innerInfo && $("innerSpreadPreview").classList.contains("show")){
-    await renderInnerBookPreview(state.innerInfo);
-  }else if(state.mode==="cover" && state.coverInfo && state.displayedFile && state.displayedType==="cover"){
-    await renderFile(state.coverInfo,"cover");
+let previewLayoutRefreshToken=0;
+let previewLayoutRendering=false;
+let innerPreviewRenderGeneration=0;
+let lastStableLayoutSize={w:0,h:0};
+
+function nextAnimationFrame(){
+  return new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+}
+
+async function waitForStablePreviewSize(maxChecks=10){
+  const area=$("canvasArea");
+  let previous=null;
+  let stableCount=0;
+
+  for(let i=0;i<maxChecks;i++){
+    await nextAnimationFrame();
+    const current={
+      w:Math.round(area.getBoundingClientRect().width),
+      h:Math.round(area.getBoundingClientRect().height)
+    };
+
+    if(previous && Math.abs(current.w-previous.w)<=1 && Math.abs(current.h-previous.h)<=1){
+      stableCount++;
+      if(stableCount>=2) return current;
+    }else{
+      stableCount=0;
+    }
+    previous=current;
   }
-  fitPreviewHeight();
+
+  return previous||{w:area.clientWidth,h:area.clientHeight};
+}
+
+async function refreshCurrentPreviewLayout(delay=80){
+  const token=++previewLayoutRefreshToken;
+  await new Promise(resolve=>setTimeout(resolve,delay));
+
+  const stableSize=await waitForStablePreviewSize();
+  if(token!==previewLayoutRefreshToken) return;
+  if(stableSize.w<120 || stableSize.h<120) return;
+  if(previewLayoutRendering) return;
+
+  previewLayoutRendering=true;
+  try{
+    if(state.mode==="inner" && state.innerInfo && $("innerSpreadPreview").classList.contains("show")){
+      state.zoom=1;
+      $("filePreview").style.transform="none";
+      await renderInnerBookPreview(state.innerInfo);
+    }else if(state.mode==="cover" && state.coverInfo && state.coverFile){
+      await renderFile(
+        state.coverInfo,
+        state.coverFile.type==="application/pdf"?"pdf":"image"
+      );
+    }else{
+      renderSchematic();
+    }
+
+    if(token!==previewLayoutRefreshToken) return;
+    fitPreviewHeight();
+    lastStableLayoutSize=stableSize;
+  }catch(error){
+    console.error("미리보기 레이아웃 갱신 실패",error);
+  }finally{
+    previewLayoutRendering=false;
+  }
+}
+
+function queuePreviewLayoutRefresh(delay=80){
+  clearTimeout(window.previewLayoutRefreshTimer);
+  window.previewLayoutRefreshTimer=setTimeout(
+    ()=>refreshCurrentPreviewLayout(0),
+    delay
+  );
 }
 async function togglePreviewExpanded(){
   const workspace=document.querySelector(".workspace");
   const active=workspace.classList.toggle("preview-expanded");
   $("expandPreviewBtn").classList.toggle("active",active);
   $("expandPreviewBtn").querySelector(".view-label").textContent=active?"복원":"확장";
-  await refreshCurrentPreviewLayout(280);
+  await refreshCurrentPreviewLayout(160);
 }
 async function enterFullscreenPreview(){
   const workspace=document.querySelector(".workspace");
   workspace.classList.add("fullscreen-preview");
   $("fullscreenExitBtn").classList.add("show");
+  $("fullscreenBtn").setAttribute("aria-hidden","true");
   document.body.style.overflow="hidden";
   await refreshCurrentPreviewLayout(140);
+  queuePreviewLayoutRefresh(220);
 }
 async function exitFullscreenPreview(){
   const workspace=document.querySelector(".workspace");
   workspace.classList.remove("fullscreen-preview");
   $("fullscreenExitBtn").classList.remove("show");
+  $("fullscreenBtn").removeAttribute("aria-hidden");
   document.body.style.overflow="";
-  await refreshCurrentPreviewLayout(180);
+  await refreshCurrentPreviewLayout(160);
+  queuePreviewLayoutRefresh(240);
 }
 $("fitHeightBtn").onclick=fitPreviewHeight;
 $("expandPreviewBtn").onclick=()=>togglePreviewExpanded();
 $("fullscreenBtn").onclick=()=>enterFullscreenPreview();
 $("fullscreenExitBtn").onclick=()=>exitFullscreenPreview();
+
+const previewResizeObserver=new ResizeObserver(entries=>{
+  const area=$("canvasArea");
+  const rect=area.getBoundingClientRect();
+  const next={w:Math.round(rect.width),h:Math.round(rect.height)};
+
+  if(
+    Math.abs(next.w-lastStableLayoutSize.w)>4 ||
+    Math.abs(next.h-lastStableLayoutSize.h)>4
+  ){
+    queuePreviewLayoutRefresh(180);
+  }
+});
+previewResizeObserver.observe($("canvasArea"));
+previewResizeObserver.observe(document.querySelector(".workspace"));
+previewResizeObserver.observe($("appShell"));
+
+const previewClassObserver=new MutationObserver(mutations=>{
+  const changed=mutations.some(m=>m.attributeName==="class");
+  if(changed) queuePreviewLayoutRefresh(150);
+});
+previewClassObserver.observe($("appShell"),{attributes:true,attributeFilter:["class"]});
+previewClassObserver.observe(document.querySelector(".workspace"),{attributes:true,attributeFilter:["class"]});
+previewClassObserver.observe($("resultPanel"),{attributes:true,attributeFilter:["class"]});
+
 document.addEventListener("keydown",async e=>{
   if(e.key==="Escape"&&document.querySelector(".workspace").classList.contains("fullscreen-preview")){
     await exitFullscreenPreview();
